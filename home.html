@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
+    <!-- Security & Anti-Clickjacking Meta Tags (High-level Frontend Security Prep) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
     <!-- SEO Meta Tags -->
     <title>Cerdasify - Platform AI Tryout CPNS & Bimbel SKD Terbaik</title>
     <meta name="description" content="Lulus tes CPNS lebih mudah dengan Cerdasify. Platform belajar adaptif, AI soal generator, dan simulasi CAT BKN real-time. Mulai belajar cerdas sekarang!">
     <meta name="keywords" content="tryout cpns, bimbel skd, soal cpns ai, simulasi cat bkn, cerdasify">
     
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Open+Sans:wght@500;600&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -28,11 +33,9 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'soft': '0 4px 20px -2px rgba(20, 90, 61, 0.08)',
-                        'hover-card': '0 20px 25px -5px rgba(20, 90, 61, 0.15), 0 10px 10px -5px rgba(20, 90, 61, 0.04)',
+                        sans: ['Arial', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        open: ['Open Sans', 'sans-serif'],
                     }
                 }
             }
@@ -40,949 +43,1008 @@
     </script>
     
     <style>
+        /* Typography Override */
+        h1, h2 { font-family: 'Inter', sans-serif; font-weight: 800; }
+        h3, h4, h5, h6 { font-family: 'Inter', sans-serif; font-weight: 700; }
+        body, p, li, span, a, input, button { font-family: 'Open Sans', sans-serif; }
+
         html { scroll-behavior: smooth; overflow-x: hidden; }
-        body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #1F2937; overflow-x: hidden; width: 100%; }
+        body { background-color: #FAFAFA; color: #1F2937; overflow-x: hidden; width: 100vw; }
         
         /* Navbar Transitions */
         .navbar-transition { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .navbar-hidden { transform: translateY(-100%); }
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(20, 90, 61, 0.05);
-        }
 
-        /* Hero Slider */
-        .slide {
-            opacity: 0;
-            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
-            transform: scale(1.02);
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            visibility: hidden;
-        }
-        .slide.active {
-            opacity: 1;
-            transform: scale(1);
-            z-index: 10;
-            visibility: visible;
-        }
-        
         /* Stacked Cards CSS (Fitur) */
-        .stack-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 75%;
-        }
-        @media (min-width: 768px) {
-            .stack-container { padding-bottom: 85%; }
-        }
+        .stack-container { position: relative; width: 100%; padding-bottom: 60%; }
         .stacked-card {
-            position: absolute;
-            top: 0; left: 0;
-            width: 85%;
-            height: 100%;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            border-radius: 1.5rem;
-            overflow: hidden;
+            border-radius: 1rem; overflow: hidden;
             box-shadow: 0 10px 25px -5px rgba(20, 90, 61, 0.15);
-            background: #fff;
-            transform-origin: center right;
+            background: #fff; transform-origin: center right; border: 1px solid rgba(226, 232, 240, 0.8);
+            object-fit: cover;
         }
         .stack-1 { z-index: 50; transform: translateX(0) scale(1); opacity: 1; }
-        .stack-2 { z-index: 40; transform: translateX(5%) translateY(3%) scale(0.95); opacity: 0.9; }
-        .stack-3 { z-index: 30; transform: translateX(10%) translateY(6%) scale(0.9); opacity: 0.7; }
-        .stack-4 { z-index: 20; transform: translateX(15%) translateY(9%) scale(0.85); opacity: 0.5; }
-        .stack-5 { z-index: 10; transform: translateX(20%) translateY(12%) scale(0.8); opacity: 0.3; }
+        .stack-2 { z-index: 40; transform: translateX(4%) translateY(3%) scale(0.95); opacity: 0.9; }
+        .stack-3 { z-index: 30; transform: translateX(8%) translateY(6%) scale(0.9); opacity: 0.7; }
+        .stack-4 { z-index: 20; transform: translateX(12%) translateY(9%) scale(0.85); opacity: 0.5; }
+        .stack-5 { z-index: 10; transform: translateX(16%) translateY(12%) scale(0.8); opacity: 0.3; }
 
-        /* General Utilities */
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         
-        /* Details/Summary for FAQ */
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-        
         /* Modal Transitions */
-        .modal-overlay {
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .modal-content {
-            transform: scale(0.95) translateY(20px);
-            opacity: 0;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .modal-overlay.active .modal-content {
-            transform: scale(1) translateY(0);
-            opacity: 1;
-        }
+        .modal-overlay { opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.95) translateY(20px); opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); opacity: 1; }
 
-        /* Chat Popup */
-        .chat-popup {
-            transform: translateY(120%) scale(0.9);
-            opacity: 0;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            pointer-events: none;
-        }
-        .chat-popup.active {
-            transform: translateY(0) scale(1);
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* Testimoni Marquee Fix */
+        /* Testimoni Marquee - Seamless */
         .marquee-container {
-            width: 100%;
-            overflow: hidden;
-            position: relative;
-            padding: 1rem 0;
+            width: 100%; overflow: hidden; position: relative; padding: 0.5rem 0;
             -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
             mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
         }
-        .marquee-content {
-            display: flex;
-            width: max-content;
-            animation: marquee 40s linear infinite;
-            gap: 1.5rem;
+        .marquee-content { display: flex; width: max-content; animation: marquee 35s linear infinite; gap: 1.5rem; }
+        @media (min-width: 768px) { .marquee-content { gap: 2rem; } }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .ai-float { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        /* Visi Misi Scroll Animations */
+        .mission-item { opacity: 0; transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .mission-slide-left { transform: translateX(-40px); }
+        .mission-slide-right { transform: translateX(40px); }
+        .mission-item.in-view { opacity: 1; transform: translateX(0); }
+
+        /* Typing Indicator (Untuk Loading) */
+        .typing-indicator span {
+            display: inline-block; width: 6px; height: 6px; background-color: #145A3D; border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both; margin-right: 2px;
         }
-        @media (min-width: 768px) {
-            .marquee-content { gap: 2rem; }
-        }
-        .marquee-content:hover {
-            animation-play-state: paused;
-        }
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+        
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+        /* Center Nav absolute positioning for Desktop */
+        @media (min-width: 1280px) {
+            .nav-center-absolute {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased text-gray-800">
 
-    <!-- NAVBAR -->
-    <nav id="navbar" class="fixed w-full z-50 top-0 left-0 navbar-transition glass-nav py-3 lg:py-4">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center">
-                <!-- Brand with Logo -->
-                <a href="#" class="text-2xl font-bold text-brand-emerald tracking-tight flex items-center gap-3 z-10">
-                    <img src="logoutama.webp" alt="Logo Cerdasify" class="h-10 sm:h-12 w-auto drop-shadow-sm">
+    <nav id="navbar" class="fixed w-full z-50 top-0 left-0 navbar-transition bg-white border-b border-gray-100 py-2.5 lg:py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative">
+            <div class="flex justify-between items-center w-full">
+                <!-- Logo -->
+                <a href="#" class="flex items-center z-10 w-auto lg:w-1/4" aria-label="Beranda Cerdasify">
+                    <img src="assets/logoutama.webp" alt="Logo Cerdasify" width="522" height="383" class="h-10 sm:h-11 w-auto object-contain" style="image-rendering: crisp-edges;">
                 </a>
                 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#visimisi" class="text-gray-600 hover:text-brand-emerald font-medium text-sm transition">Tentang</a>
-                    <a href="#fitur" class="text-gray-600 hover:text-brand-emerald font-medium text-sm transition">Fitur</a>
-                    <a href="#wawasan" class="text-gray-600 hover:text-brand-emerald font-medium text-sm transition">Blog</a>
-                    <a href="#katalog" class="bg-brand-emerald text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-brand-dark transition shadow-md">Tryout Gratis</a>
+                <!-- Nav Links - Centered Absolutely on Desktop -->
+                <div class="hidden xl:flex space-x-7 items-center nav-center-absolute">
+                    <a href="#visimisi" class="text-gray-600 hover:text-brand-emerald text-[13px] font-semibold transition">Tentang</a>
+                    
+                    <!-- Dropdown Keunggulan -->
+                    <div class="relative group py-4">
+                        <a href="#fitur" class="text-gray-600 group-hover:text-brand-emerald text-[13px] font-semibold transition flex items-center gap-1">
+                            Keunggulan
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <!-- Dropdown Menu dengan link struktural -->
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-0 w-48 bg-white border border-gray-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                            <div class="py-2">
+                                <a href="../fitur/generator/generator.html" class="block px-4 py-2 text-sm text-gray-600 hover:bg-brand-light hover:text-brand-emerald">Generator Soal AI</a>
+                                <a href="../tryout/cat/tryout.html" class="block px-4 py-2 text-sm text-gray-600 hover:bg-brand-light hover:text-brand-emerald">Simulasi CAT SKD</a>
+                                <a href="../fitur/review/review.html" class="block px-4 py-2 text-sm text-gray-600 hover:bg-brand-light hover:text-brand-emerald">Chat AI Interaktif</a>
+                                <a href="../fitur/remedial/remedial.html" class="block px-4 py-2 text-sm text-gray-600 hover:bg-brand-light hover:text-brand-emerald">Remedial Pintar</a>
+                                <a href="../tryout/arena/arena.html" class="block px-4 py-2 text-sm text-gray-600 hover:bg-brand-light hover:text-brand-emerald">Tryout Arena</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#katalog" class="text-gray-600 hover:text-brand-emerald text-[13px] font-semibold transition">Tryout</a>
+                    <a href="#wawasan" class="text-gray-600 hover:text-brand-emerald text-[13px] font-semibold transition">Wawasan</a>
+                    <a href="#produk" class="text-gray-600 hover:text-brand-emerald text-[13px] font-semibold transition">Produk</a>
+                    <a href="#testimoni" class="text-gray-600 hover:text-brand-emerald text-[13px] font-semibold transition">Testimoni</a>
                 </div>
 
-                <!-- Mobile menu button -->
-                <button id="mobile-menu-btn" class="md:hidden text-brand-emerald p-2" aria-label="Menu">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
+                <!-- CTA Masuk / Daftar Button -->
+                <div class="hidden xl:flex justify-end w-auto lg:w-1/4">
+                    <a href="../autentikasi/autentikasi.html" class="bg-gray-800 text-white px-6 py-2 rounded-full text-[13px] font-semibold hover:bg-brand-charcoal transition-all shadow border border-transparent whitespace-nowrap">
+                        Masuk / Daftar
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="xl:hidden text-brand-emerald p-2 bg-brand-light rounded-full focus:outline-none" aria-label="Menu">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
-            <div class="px-4 py-4 space-y-2">
-                <a href="#visimisi" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-brand-light">Tentang</a>
-                <a href="#fitur" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-brand-light">Fitur</a>
-                <a href="#wawasan" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-brand-light">Blog</a>
-                <a href="#katalog" class="block px-3 py-2 mt-4 rounded-md text-base font-medium text-white bg-brand-emerald text-center">Tryout Gratis</a>
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
+                <a href="#visimisi" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-light hover:text-brand-emerald">Tentang</a>
+                <a href="#fitur" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-light hover:text-brand-emerald">Keunggulan</a>
+                <a href="#katalog" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-light hover:text-brand-emerald">Tryout</a>
+                <a href="#wawasan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-light hover:text-brand-emerald">Wawasan</a>
+                <a href="#produk" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-light hover:text-brand-emerald">Produk</a>
+                <a href="#testimoni" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-light hover:text-brand-emerald">Testimoni</a>
+                <a href="../autentikasi/autentikasi.html" class="block px-4 py-3 mt-2 rounded-xl text-sm font-bold text-white bg-gray-800 text-center shadow-md">Masuk / Daftar</a>
             </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <header id="beranda" class="relative w-full h-[100vh] min-h-[600px] bg-brand-charcoal overflow-hidden flex items-center">
-        <!-- SLIDE 1 -->
-        <div class="slide active bg-brand-charcoal w-full h-full flex items-center justify-center relative" id="slide-1">
-            <!-- Fullwidth Image -->
-            <img src="hero1.webp" alt="Dashboard Cerdasify" class="absolute inset-0 w-full h-full object-cover opacity-60">
-            <!-- Overlay Gradient for Readability -->
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/90 via-brand-charcoal/40 to-transparent"></div>
-            
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full text-center mt-20">
-                <span class="inline-block py-1.5 px-4 rounded-full bg-brand-emerald/90 text-white text-xs font-bold tracking-wider mb-6 uppercase shadow-lg backdrop-blur-sm border border-white/10">Revolusi Belajar SKD</span>
-                <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6 drop-shadow-xl">
+    <header id="beranda" class="relative w-full h-[90vh] min-h-[550px] bg-brand-charcoal overflow-hidden flex items-center">
+        <div id="hero-slider" class="absolute inset-0 w-full h-full">
+            <img src="assets/hero1.webp" alt="Background Cerdasify" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-60 z-0 mix-blend-overlay transition-opacity duration-1000">
+            <img src="assets/hero2.webp" alt="Fitur Cerdasify" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 z-0 mix-blend-overlay transition-opacity duration-1000">
+        </div>
+        
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal/95 via-brand-charcoal/60 to-transparent z-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/90 via-transparent to-transparent z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-20 w-full mt-10">
+            <div class="max-w-3xl">
+                <span class="inline-block py-1.5 px-4 rounded-full bg-brand-emerald/90 text-white text-[11px] font-bold tracking-wider mb-5 uppercase shadow-lg backdrop-blur-sm border border-white/10">Revolusi Belajar SKD</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-5 drop-shadow-2xl">
                     Lulus CPNS Lebih Cepat dengan <span class="text-brand-emerald brightness-110 drop-shadow-lg">Bantuan AI</span>
                 </h1>
-                <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-                    Ubah materi mentah menjadi soal akurat. Latih mental dengan simulasi CAT BKN asli. Dapatkan bimbingan AI 24/7 untuk setiap jawaban salah.
+                <p class="text-sm md:text-base text-gray-200 mb-8 leading-relaxed drop-shadow-md max-w-2xl">
+                    Ubah materi mentah menjadi soal akurat. Latih mental dengan simulasi CAT BKN asli. Dapatkan bimbingan AI 24/7.
                 </p>
-                <div class="flex flex-wrap gap-4 justify-center">
-                    <a href="#fitur" class="bg-brand-emerald text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-emerald/80 transition shadow-[0_0_25px_rgba(20,90,61,0.6)] flex items-center gap-2">
+                <div class="flex flex-wrap gap-4">
+                    <a href="#katalog" class="bg-brand-emerald text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-brand-emerald/80 transition shadow-[0_0_20px_rgba(20,90,61,0.5)] flex items-center justify-center gap-2 transform hover:-translate-y-1 w-full sm:w-auto">
                         Jelajahi Fitur
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 2 -->
-        <div class="slide bg-brand-charcoal w-full h-full flex items-center justify-center relative" id="slide-2">
-            <!-- Fullwidth Image -->
-            <img src="hero2.webp" alt="Simulasi CAT BKN" class="absolute inset-0 w-full h-full object-cover opacity-60">
-            <!-- Overlay Gradient for Readability -->
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/90 via-brand-charcoal/40 to-transparent"></div>
-            
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full text-center mt-20">
-                <h2 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6 drop-shadow-xl">
-                    Belajar Lebih Tajam,<br><span class="text-brand-emerald brightness-110 drop-shadow-lg">Bukan Lebih Lama.</span>
-                </h2>
-                <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-                    Hasilkan otomatis 10 hingga 110 soal berstandar negara dari file rangkuman Anda dalam hitungan detik.
-                </p>
-                <div class="flex flex-wrap gap-4 justify-center">
-                    <a href="#katalog" class="bg-white text-brand-emerald px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-xl flex items-center gap-2">
-                        Mulai Coba Gratis
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Dots Indicator (2 Dots) -->
-        <div class="absolute bottom-10 left-0 right-0 z-30 flex justify-center gap-3">
-            <button class="w-3 h-3 rounded-full bg-brand-emerald shadow-lg transition-all dot active" data-slide="0" aria-label="Slide 1"></button>
-            <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white shadow-lg transition-all dot" data-slide="1" aria-label="Slide 2"></button>
+        <div class="absolute bottom-6 left-0 right-0 flex justify-center items-center gap-2 z-30">
+            <button class="h-2 rounded-full bg-brand-emerald w-6 transition-all duration-300 dot-indicator focus:outline-none" aria-label="Slide 1"></button>
+            <button class="h-2 rounded-full bg-white/50 hover:bg-white/80 w-2 transition-all duration-300 dot-indicator focus:outline-none" aria-label="Slide 2"></button>
         </div>
     </header>
 
-    <!-- VISI MISI SECTION -->
-    <section id="visimisi" class="py-24 bg-gray-50 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-charcoal mb-4">Visi Misi</h2>
-                <div class="w-16 h-1 bg-brand-emerald mx-auto rounded-full"></div>
+    <section id="visimisi" class="py-12 md:py-20 bg-gray-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl text-brand-charcoal mb-3">Visi Misi</h2>
+                <div class="w-12 h-1 bg-brand-emerald mx-auto rounded-full"></div>
             </div>
 
-            <div class="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-24">
+            <!-- Container di set Justify Center & Items Center agar pas lurus di tengah -->
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-14 w-full">
                 
-                <!-- Kiri: Hub Visi (Full Emerald) -->
-                <div class="relative w-64 h-64 lg:w-[320px] lg:h-[320px] flex-shrink-0 mx-auto lg:mx-0 group cursor-pointer">
-                    <div class="absolute inset-0 rounded-full bg-brand-emerald shadow-lg group-hover:scale-[1.03] transition-transform duration-500"></div>
-                    <div class="absolute inset-[10px] bg-white rounded-full shadow-2xl flex flex-col items-center justify-center p-6 sm:p-8 text-center z-10 group-hover:scale-[1.02] transition-transform duration-500">
-                        <h3 class="text-3xl lg:text-4xl font-black text-brand-emerald mb-2 tracking-wide">VISI</h3>
-                        <p class="text-xs sm:text-sm text-gray-500 leading-relaxed font-medium">
-                            Menjadi platform belajar adaptif berbasis AI untuk pengalaman belajar interaktif dan kompetitif.
-                        </p>
+                <!-- Visi Core -->
+                <div class="relative w-48 h-48 lg:w-[260px] lg:h-[260px] flex-shrink-0 group z-20 flex justify-center items-center">
+                    <div class="absolute inset-0 rounded-full bg-brand-emerald shadow-xl transition-transform duration-500 ring-4 ring-brand-emerald/20 flex items-center justify-center">
+                        <div class="bg-white/10 w-11/12 h-11/12 rounded-full absolute inset-0 m-auto blur-[2px]"></div>
+                    </div>
+                    <div class="absolute inset-[10px] bg-white rounded-full shadow-inner flex flex-col items-center justify-center p-4 text-center z-10 border border-gray-100">
+                        <h3 class="text-xl lg:text-2xl text-brand-emerald mb-2 tracking-widest font-black">VISI</h3>
+                        <p class="text-[11px] sm:text-xs text-gray-500 leading-relaxed px-2">Platform adaptif berbasis AI untuk belajar interaktif dan kompetitif.</p>
                     </div>
                 </div>
 
-                <!-- Kanan: Daftar Misi (Konsisten Hijau di Hover) -->
-                <div class="flex flex-col gap-5 sm:gap-6 w-full max-w-xl relative z-10 py-4">
-                    <div class="hidden lg:block absolute left-[-48px] top-8 bottom-8 w-[2px] bg-gray-200 z-0"></div>
-
-                    <!-- Misi 1 -->
-                    <div class="relative flex items-stretch bg-white rounded-r-full shadow-sm ml-10 sm:ml-12 border border-gray-100 group transition-all duration-300 hover:-translate-y-1 hover:shadow-hover-card min-h-[5rem]">
-                        <div class="hidden lg:block absolute right-full top-1/2 w-12 border-b-2 border-gray-200 -z-10 group-hover:border-brand-emerald transition-colors duration-300"></div>
-                        <div class="absolute -left-10 sm:-left-12 top-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full flex items-center justify-center shadow-md z-20 border-4 border-gray-100 group-hover:border-brand-emerald transition-colors duration-300">
-                            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-gray-500 group-hover:text-brand-emerald transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <!-- Box list misi dibuat w-full max-w-[420px] agar teks menyesuaikan, tidak terlalu panjang -->
+                <div class="flex flex-col gap-3 w-full max-w-[420px] relative z-10 py-2">
+                    
+                    <div class="mission-item mission-slide-left relative flex items-stretch bg-white rounded-2xl shadow-sm border border-gray-100 group hover:-translate-y-1 hover:shadow-md transition-all duration-300 pl-11 sm:pl-12">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-full flex items-center justify-center shadow z-20 border-2 border-gray-50 group-hover:border-brand-emerald transition-all duration-300">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-brand-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                         </div>
-                        <div class="flex-1 py-3 pr-6 pl-10 sm:pl-14 flex flex-col justify-center bg-white rounded-r-full">
-                            <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-tight mb-1 group-hover:text-brand-emerald transition-colors duration-300">Akses Materi Instan</h4>
-                            <p class="text-xs sm:text-sm text-gray-500 leading-snug line-clamp-2">Menyediakan artikel, latihan soal, dan materi yang renyah dipahami.</p>
+                        <div class="flex-1 py-3 pr-4 pl-2 flex flex-col justify-center">
+                            <h4 class="text-gray-800 text-[13px] sm:text-sm mb-1 group-hover:text-brand-emerald transition-colors">Akses Materi Instan</h4>
+                            <p class="text-[11px] text-gray-500 leading-snug">Menyediakan artikel, latihan soal, dan materi yang renyah dipahami.</p>
                         </div>
-                    </div>
-
-                    <!-- Misi 2 -->
-                    <div class="relative flex items-stretch bg-white rounded-r-full shadow-sm ml-10 sm:ml-12 border border-gray-100 group transition-all duration-300 hover:-translate-y-1 hover:shadow-hover-card min-h-[5rem]">
-                        <div class="hidden lg:block absolute right-full top-1/2 w-12 border-b-2 border-gray-200 -z-10 group-hover:border-brand-emerald transition-colors duration-300"></div>
-                        <div class="absolute -left-10 sm:-left-12 top-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full flex items-center justify-center shadow-md z-20 border-4 border-gray-100 group-hover:border-brand-emerald transition-colors duration-300">
-                            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-gray-500 group-hover:text-brand-emerald transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        </div>
-                        <div class="flex-1 py-3 pr-6 pl-10 sm:pl-14 flex flex-col justify-center bg-white rounded-r-full">
-                            <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-tight mb-1 group-hover:text-brand-emerald transition-colors duration-300">Inovasi AI Terintegrasi</h4>
-                            <p class="text-xs sm:text-sm text-gray-500 leading-snug line-clamp-2">Teknologi AI untuk generator soal otomatis dan pembahasan interaktif.</p>
-                        </div>
-                    </div>
-
-                    <!-- Misi 3 -->
-                    <div class="relative flex items-stretch bg-white rounded-r-full shadow-sm ml-10 sm:ml-12 border border-gray-100 group transition-all duration-300 hover:-translate-y-1 hover:shadow-hover-card min-h-[5rem]">
-                        <div class="hidden lg:block absolute right-full top-1/2 w-12 border-b-2 border-gray-200 -z-10 group-hover:border-brand-emerald transition-colors duration-300"></div>
-                        <div class="absolute -left-10 sm:-left-12 top-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full flex items-center justify-center shadow-md z-20 border-4 border-gray-100 group-hover:border-brand-emerald transition-colors duration-300">
-                            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-gray-500 group-hover:text-brand-emerald transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        </div>
-                        <div class="flex-1 py-3 pr-6 pl-10 sm:pl-14 flex flex-col justify-center bg-white rounded-r-full">
-                            <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-tight mb-1 group-hover:text-brand-emerald transition-colors duration-300">Simulasi Ujian Realistis</h4>
-                            <p class="text-xs sm:text-sm text-gray-500 leading-snug line-clamp-2">Menyediakan antarmuka ujian mirip aslinya untuk kesiapan mental.</p>
-                        </div>
-                    </div>
-
-                    <!-- Misi 4 -->
-                    <div class="relative flex items-stretch bg-white rounded-r-full shadow-sm ml-10 sm:ml-12 border border-gray-100 group transition-all duration-300 hover:-translate-y-1 hover:shadow-hover-card min-h-[5rem]">
-                        <div class="hidden lg:block absolute right-full top-1/2 w-12 border-b-2 border-gray-200 -z-10 group-hover:border-brand-emerald transition-colors duration-300"></div>
-                        <div class="absolute -left-10 sm:-left-12 top-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full flex items-center justify-center shadow-md z-20 border-4 border-gray-100 group-hover:border-brand-emerald transition-colors duration-300">
-                            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-gray-500 group-hover:text-brand-emerald transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
-                        </div>
-                        <div class="flex-1 py-3 pr-6 pl-10 sm:pl-14 flex flex-col justify-center bg-white rounded-r-full">
-                            <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-tight mb-1 group-hover:text-brand-emerald transition-colors duration-300">Analisis Perkembangan</h4>
-                            <p class="text-xs sm:text-sm text-gray-500 leading-snug line-clamp-2">Membantu pengguna memahami kelebihan dan kelemahan belajar.</p>
-                        </div>
-                    </div>
-
-                    <!-- Misi 5 -->
-                    <div class="relative flex items-stretch bg-white rounded-r-full shadow-sm ml-10 sm:ml-12 border border-gray-100 group transition-all duration-300 hover:-translate-y-1 hover:shadow-hover-card min-h-[5rem]">
-                        <div class="hidden lg:block absolute right-full top-1/2 w-12 border-b-2 border-gray-200 -z-10 group-hover:border-brand-emerald transition-colors duration-300"></div>
-                        <div class="absolute -left-10 sm:-left-12 top-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full flex items-center justify-center shadow-md z-20 border-4 border-gray-100 group-hover:border-brand-emerald transition-colors duration-300">
-                            <svg class="w-7 h-7 sm:w-9 sm:h-9 text-gray-500 group-hover:text-brand-emerald transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-                        </div>
-                        <div class="flex-1 py-3 pr-6 pl-10 sm:pl-14 flex flex-col justify-center bg-white rounded-r-full">
-                            <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-tight mb-1 group-hover:text-brand-emerald transition-colors duration-300">Budaya Kompetitif</h4>
-                            <p class="text-xs sm:text-sm text-gray-500 leading-snug line-clamp-2">Membangun konsistensi via flipcard, tryout arena, dan leaderboard.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FITUR SECTION -->
-    <section id="fitur" class="py-24 bg-white border-y border-gray-100 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-charcoal mb-4">Fitur</h2>
-                <div class="w-16 h-1 bg-brand-emerald mx-auto rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <!-- Kiri: Stacked Slider -->
-                <div class="relative w-full overflow-hidden sm:overflow-visible">
-                    <div class="stack-container" id="stack-container">
-                        <img src="https://placehold.co/600x500/145A3D/FFFFFF?text=Generator+Soal+AI" class="stacked-card stack-1 border border-gray-200 shadow-lg" alt="Fitur 1" data-index="0">
-                        <img src="https://placehold.co/600x500/5D1E21/FFFFFF?text=Simulasi+CAT+SKD" class="stacked-card stack-2 border border-gray-200 shadow-lg" alt="Fitur 2" data-index="1">
-                        <img src="https://placehold.co/600x500/101111/FFFFFF?text=Chat+AI+Interaktif" class="stacked-card stack-3 border border-gray-200 shadow-lg" alt="Fitur 3" data-index="2">
-                        <img src="https://placehold.co/600x500/A6824A/FFFFFF?text=Remedial+Otomatis" class="stacked-card stack-4 border border-gray-200 shadow-lg" alt="Fitur 4" data-index="3">
-                        <img src="https://placehold.co/600x500/E6E2DA/101111?text=Tryout+Arena" class="stacked-card stack-5 border border-gray-200 shadow-lg" alt="Fitur 5" data-index="4">
-                    </div>
-                </div>
-
-                <!-- Kanan: Text Card -->
-                <div class="bg-white/60 backdrop-blur-md p-6 sm:p-10 md:p-12 rounded-3xl relative border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] h-full min-h-[350px] flex flex-col justify-center items-center text-center">
-                    <div class="flex-1 flex flex-col justify-center">
-                        <h3 id="fitur-title" class="text-2xl md:text-3xl font-extrabold text-brand-charcoal mb-4 transition-opacity duration-300">Generator Soal AI</h3>
-                        <p id="fitur-desc" class="text-gray-600 mb-8 leading-relaxed text-sm sm:text-base md:text-lg transition-opacity duration-300">
-                            Upload file rangkuman materi Anda menjadi latihan soal. Pilih opsi kustom (10-30 soal) atau "Sesuai Ketentuan Negara (110 Soal)" untuk fleksibilitas belajar.
-                        </p>
                     </div>
                     
-                    <div class="flex items-center justify-center gap-4 mt-auto">
-                        <button id="btn-prev-stack" class="w-12 h-12 rounded-full border-2 border-brand-emerald text-brand-emerald flex items-center justify-center hover:bg-brand-emerald hover:text-white transition-all shadow-sm group" aria-label="Sebelumnya">
-                            <svg class="w-6 h-6 transform group-hover:-translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                        </button>
-                        <button id="btn-next-stack" class="w-12 h-12 rounded-full bg-brand-emerald text-white flex items-center justify-center hover:bg-brand-dark transition-all shadow-md group hover:shadow-lg" aria-label="Selanjutnya">
-                            <svg class="w-6 h-6 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+                    <div class="mission-item mission-slide-right relative flex items-stretch bg-white rounded-2xl shadow-sm border border-gray-100 group hover:-translate-y-1 hover:shadow-md transition-all duration-300 pl-11 sm:pl-12">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-full flex items-center justify-center shadow z-20 border-2 border-gray-50 group-hover:border-brand-emerald transition-all duration-300">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-brand-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <div class="flex-1 py-3 pr-4 pl-2 flex flex-col justify-center">
+                            <h4 class="text-gray-800 text-[13px] sm:text-sm mb-1 group-hover:text-brand-emerald transition-colors">Inovasi AI Terintegrasi</h4>
+                            <p class="text-[11px] text-gray-500 leading-snug">Teknologi AI untuk generator soal otomatis dan pembahasan interaktif.</p>
+                        </div>
+                    </div>
+
+                    <div class="mission-item mission-slide-left relative flex items-stretch bg-white rounded-2xl shadow-sm border border-gray-100 group hover:-translate-y-1 hover:shadow-md transition-all duration-300 pl-11 sm:pl-12">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-full flex items-center justify-center shadow z-20 border-2 border-gray-50 group-hover:border-brand-emerald transition-all duration-300">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-brand-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div class="flex-1 py-3 pr-4 pl-2 flex flex-col justify-center">
+                            <h4 class="text-gray-800 text-[13px] sm:text-sm mb-1 group-hover:text-brand-emerald transition-colors">Simulasi Ujian Realistis</h4>
+                            <p class="text-[11px] text-gray-500 leading-snug">Menyediakan antarmuka ujian mirip aslinya untuk kesiapan mental.</p>
+                        </div>
+                    </div>
+
+                    <div class="mission-item mission-slide-right relative flex items-stretch bg-white rounded-2xl shadow-sm border border-gray-100 group hover:-translate-y-1 hover:shadow-md transition-all duration-300 pl-11 sm:pl-12">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-full flex items-center justify-center shadow z-20 border-2 border-gray-50 group-hover:border-brand-emerald transition-all duration-300">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-brand-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                        </div>
+                        <div class="flex-1 py-3 pr-4 pl-2 flex flex-col justify-center">
+                            <h4 class="text-gray-800 text-[13px] sm:text-sm mb-1 group-hover:text-brand-emerald transition-colors">Analisis Perkembangan</h4>
+                            <p class="text-[11px] text-gray-500 leading-snug">Membantu pengguna memahami kelebihan dan kelemahan belajar.</p>
+                        </div>
+                    </div>
+
+                    <div class="mission-item mission-slide-left relative flex items-stretch bg-white rounded-2xl shadow-sm border border-gray-100 group hover:-translate-y-1 hover:shadow-md transition-all duration-300 pl-11 sm:pl-12">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-full flex items-center justify-center shadow z-20 border-2 border-gray-50 group-hover:border-brand-emerald transition-all duration-300">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-brand-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <div class="flex-1 py-3 pr-4 pl-2 flex flex-col justify-center">
+                            <h4 class="text-gray-800 text-[13px] sm:text-sm mb-1 group-hover:text-brand-emerald transition-colors">Budaya Kompetitif</h4>
+                            <p class="text-[11px] text-gray-500 leading-snug">Membangun konsistensi via flipcard, tryout arena, dan leaderboard.</p>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- KATALOG TRYOUT SECTION -->
-    <section id="katalog" class="py-24 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 relative">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-charcoal mb-4">Katalog Tryout</h2>
-                <div class="w-16 h-1 bg-brand-emerald mx-auto rounded-full"></div>
-                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Uji kemampuan dengan variasi ujian SKD satuan yang disesuaikan untuk target Anda.</p>
-                
-                <div class="hidden sm:flex gap-2 absolute right-0 bottom-0">
-                    <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white transition text-gray-600 hover:text-brand-emerald shadow-sm" onclick="document.getElementById('paket-slider').scrollBy({left: -340, behavior: 'smooth'})" aria-label="Geser Kiri">
+    <section id="fitur" class="py-12 md:py-20 bg-white border-y border-gray-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl text-brand-charcoal mb-3">Keunggulan</h2>
+                <div class="w-12 h-1 bg-brand-emerald mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+                <!-- Stacked Container di mobile dipendekkan kanannya agar presisi straight -->
+                <div class="relative w-full group px-2 pr-8 sm:px-4 sm:pr-8 lg:pr-10">
+                    <div class="stack-container" id="stack-container">
+                        <img src="https://placehold.co/600x400/145A3D/FFFFFF?text=Generator+Soal+AI" class="stacked-card stack-1 border border-gray-100" alt="Fitur 1" data-index="0">
+                        <img src="https://placehold.co/600x400/5D1E21/FFFFFF?text=Simulasi+CAT+SKD" class="stacked-card stack-2 border border-gray-100" alt="Fitur 2" data-index="1">
+                        <img src="https://placehold.co/600x400/101111/FFFFFF?text=Chat+AI+Interaktif" class="stacked-card stack-3 border border-gray-100" alt="Fitur 3" data-index="2">
+                        <img src="https://placehold.co/600x400/A6824A/FFFFFF?text=Remedial+Otomatis" class="stacked-card stack-4 border border-gray-100" alt="Fitur 4" data-index="3">
+                        <img src="https://placehold.co/600x400/E6E2DA/101111?text=Tryout+Arena" class="stacked-card stack-5 border border-gray-100" alt="Fitur 5" data-index="4">
+                    </div>
+                    
+                    <button id="btn-prev-stack" class="absolute top-1/2 -left-1 sm:-left-3 w-10 h-10 rounded-full bg-white border border-gray-200 text-gray-600 flex items-center justify-center hover:bg-brand-emerald hover:text-white transition-all shadow-md z-50 transform -translate-y-1/2 focus:outline-none" aria-label="Prev">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white transition text-gray-600 hover:text-brand-emerald shadow-sm" onclick="document.getElementById('paket-slider').scrollBy({left: 340, behavior: 'smooth'})" aria-label="Geser Kanan">
+                    <!-- Tombol kanan disamakan warnanya dengan tombol kiri (putih) -->
+                    <button id="btn-next-stack" class="absolute top-1/2 right-1 sm:-right-3 w-10 h-10 rounded-full bg-white border border-gray-200 text-gray-600 flex items-center justify-center hover:bg-brand-emerald hover:text-white transition-all shadow-md z-50 transform -translate-y-1/2 focus:outline-none" aria-label="Next">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </button>
                 </div>
-            </div>
 
-            <!-- Slider Katalog -->
-            <div id="paket-slider" class="flex overflow-x-auto hide-scrollbar gap-6 snap-x snap-mandatory pb-10 pt-4 px-4 sm:px-0 w-full">
-                <!-- Card 1 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x300/145A3D/FFFFFF?text=Tryout+Nasional" alt="Tryout Nasional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-bold text-brand-charcoal text-xl mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Tryout CPNS Nasional Seri #1</h3>
-                        <p class="text-gray-600 text-sm mb-6 flex-1 line-clamp-3">Simulasi 110 soal berstandar BKN terbaru lengkap dengan fitur AI chat interaktif.</p>
-                        <button onclick="openTryoutModal('Tryout CPNS Nasional Seri #1', 'Tryout Lengkap', '110 Soal', '100 Menit', '311 Poin', 'Dapatkan simulasi utuh 110 soal berstandar BKN terbaru yang dirancang oleh pakar CPNS. Termasuk akses ke Chat AI untuk pembahasan tak terbatas di setiap soal yang Anda jawab salah. Sangat cocok untuk mengukur kemampuan dasar Anda secara menyeluruh.')" class="block w-full py-2.5 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-sm font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
-                    </div>
-                </article>
-                <!-- Card 2 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x300/5D1E21/FFFFFF?text=Tryout+TIU" alt="Tryout Spesifik TIU" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-bold text-brand-charcoal text-xl mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Drilling Spesifik TIU HOTS</h3>
-                        <p class="text-gray-600 text-sm mb-6 flex-1 line-clamp-3">Latih kecepatan berhitung dan logika silogisme Anda dengan 35 soal TIU berfokus pada waktu.</p>
-                        <button onclick="openTryoutModal('Drilling Spesifik TIU HOTS', 'Fokus Materi TIU', '35 Soal', '30 Menit', '80 Poin', 'Fokus taklukkan Tes Intelegensia Umum! Paket ini berisi 35 soal berstandar HOTS (Higher Order Thinking Skills) untuk menguji nalar analitis, numerik, dan figural dengan tekanan waktu nyata.')" class="block w-full py-2.5 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-sm font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
-                    </div>
-                </article>
-                <!-- Card 3 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x300/A6824A/FFFFFF?text=Tryout+Mini" alt="Tryout Mini" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-bold text-brand-charcoal text-xl mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Mini Tryout SKD Harian</h3>
-                        <p class="text-gray-600 text-sm mb-6 flex-1 line-clamp-3">Uji coba ringkas 30 soal campuran (TWK, TIU, TKP) yang sangat cocok untuk pemanasan harian.</p>
-                        <button onclick="openTryoutModal('Mini Tryout SKD Harian', 'Pemanasan Harian', '30 Soal', '30 Menit', 'Tanpa PG', 'Pemanasan setiap hari! Selesaikan 30 soal campuran dari TIU, TWK, dan TKP dalam waktu 30 menit untuk menjaga memori otot Anda sebelum menghadapi ujian sebenarnya.')" class="block w-full py-2.5 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-sm font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
-                    </div>
-                </article>
-                <!-- Card 4 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x300/101111/FFFFFF?text=Simulasi+Kedinasan" alt="Tryout Kedinasan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-bold text-brand-charcoal text-xl mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Simulasi SKD Sekolah Kedinasan</h3>
-                        <p class="text-gray-600 text-sm mb-6 flex-1 line-clamp-3">Dirancang khusus untuk target passing grade tinggi sekolah kedinasan favorit.</p>
-                        <button onclick="openTryoutModal('Simulasi SKD Sekolah Kedinasan', 'Sekolah Kedinasan', '110 Soal', '100 Menit', '325 Poin', 'Persaingan kedinasan sangat ketat. Paket tryout ini dirancang dengan tingkat kesulitan khusus dan skor minimal (Passing Grade) yang disesuaikan dengan standar STAN, IPDN, dan STIS.')" class="block w-full py-2.5 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-sm font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
-                    </div>
-                </article>
-                <!-- Card 5 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x300/0A3322/FFFFFF?text=Tryout+Final" alt="Tryout Final" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-bold text-brand-charcoal text-xl mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Tryout Final Menuju Tes</h3>
-                        <p class="text-gray-600 text-sm mb-6 flex-1 line-clamp-3">Ujian tingkat kesulitan ekstra untuk menguji batas kemampuan dengan akurasi soal tinggi.</p>
-                        <button onclick="openTryoutModal('Tryout Final Menuju Tes', 'Ujian Pamungkas', '110 Soal', '100 Menit', '311 Poin', 'Paket ujian pamungkas. Memuat soal-soal prediktif yang kemungkinan besar akan keluar tahun ini. Dilengkapi dengan penilaian IRT (Item Response Theory) yang akurat layaknya server BKN.')" class="block w-full py-2.5 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-sm font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
-                    </div>
-                </article>
+                <div class="flex flex-col justify-center bg-gray-50/70 p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-sm text-center lg:text-left min-h-[180px]">
+                    <h3 id="fitur-title" class="text-xl md:text-2xl text-brand-charcoal mb-2 transition-opacity duration-300">Generator Soal AI</h3>
+                    <p id="fitur-desc" class="text-gray-600 text-[13px] sm:text-sm leading-relaxed mb-5 transition-opacity duration-300 flex-1">
+                        Upload file rangkuman materi Anda menjadi latihan soal. Pilih opsi kustom (10-30 soal) atau "Sesuai Ketentuan Negara (110 Soal)" untuk fleksibilitas belajar.
+                    </p>
+                    <a href="../fitur/generator/generator.html" id="fitur-link" class="inline-flex items-center justify-center lg:justify-start gap-2 text-brand-emerald font-bold text-[13px] hover:text-brand-dark transition-colors group">
+                        Akses Fitur Ini 
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- TRYOUT ARENA SECTION -->
-    <section id="arena" class="py-20 bg-brand-emerald relative overflow-hidden">
+    <section id="katalog" class="py-12 md:py-20 bg-gray-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col items-center mb-10 relative z-10 text-center">
+                <h2 class="text-2xl md:text-3xl text-brand-charcoal mb-3">Tryout</h2>
+                <div class="w-12 h-1 bg-brand-emerald rounded-full mb-3"></div>
+                <p class="text-gray-600 text-[13px] sm:text-sm font-sans max-w-lg">Pilih paket tryout satuan sesuai target dan kemampuan Anda.</p>
+            </div>
+
+            <!-- Dynamic Content (CMS Ready) -->
+            <div class="relative group">
+                <button class="absolute top-1/2 -left-4 w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center hover:bg-brand-emerald hover:text-white transition-all text-gray-600 shadow-md z-20 transform -translate-y-1/2 hidden md:flex focus:outline-none" onclick="document.getElementById('paket-slider').scrollBy({left: -300, behavior: 'smooth'})">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div id="paket-slider" class="flex overflow-x-auto hide-scrollbar gap-4 snap-x snap-mandatory py-2 w-full px-1 scroll-smooth">
+                    <article class="w-[70vw] sm:w-[260px] min-w-[70vw] sm:min-w-[260px] bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="https://placehold.co/400x300/145A3D/FFFFFF?text=Tryout+Nasional" alt="Tryout Nasional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h3 class="text-brand-charcoal text-sm font-bold mb-1 line-clamp-1">Tryout Nasional #1</h3>
+                            <p class="text-gray-500 text-[11px] mb-4 flex-1 line-clamp-2 leading-relaxed">Simulasi 110 soal standar BKN terbaru lengkap dengan fitur AI chat.</p>
+                            <button onclick="openTryoutModal('Tryout Nasional #1', 'Tryout Lengkap', '110 Soal', '100 Menit', '311 Poin', 'Paket Simulasi terlengkap sesuai standar PERMENPAN-RB terbaru. Dilengkapi dengan pembahasan 3 bentuk (Teks, Video, AI Chat), Analisis Kecepatan, dan Smart Radar Ranking Nasional.')" class="block w-full py-2 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-[12px] font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
+                        </div>
+                    </article>
+                    <article class="w-[70vw] sm:w-[260px] min-w-[70vw] sm:min-w-[260px] bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="https://placehold.co/400x300/5D1E21/FFFFFF?text=Tryout+TIU" alt="Tryout TIU" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h3 class="text-brand-charcoal text-sm font-bold mb-1 line-clamp-1">Drilling Spesifik TIU</h3>
+                            <p class="text-gray-500 text-[11px] mb-4 flex-1 line-clamp-2 leading-relaxed">Latih kecepatan berhitung dan logika silogisme dengan 35 soal TIU.</p>
+                            <button onclick="openTryoutModal('Drilling Spesifik TIU', 'Fokus Materi TIU', '35 Soal', '30 Menit', '80 Poin', 'Paket khusus untuk melatih kecepatan (Speed Test) dan insting menjawab soal numerik, deret angka, figural, dan silogisme analitis tingkat tinggi.')" class="block w-full py-2 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-[12px] font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
+                        </div>
+                    </article>
+                    <article class="w-[70vw] sm:w-[260px] min-w-[70vw] sm:min-w-[260px] bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="https://placehold.co/400x300/A6824A/FFFFFF?text=Tryout+Mini" alt="Tryout Mini" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h3 class="text-brand-charcoal text-sm font-bold mb-1 line-clamp-1">Mini Tryout Harian</h3>
+                            <p class="text-gray-500 text-[11px] mb-4 flex-1 line-clamp-2 leading-relaxed">Uji coba ringkas 30 soal campuran (TWK, TIU, TKP) untuk pemanasan.</p>
+                            <button onclick="openTryoutModal('Mini Tryout Harian', 'Pemanasan Harian', '30 Soal', '30 Menit', 'Tanpa PG', 'Soal-soal ringan namun menjebak untuk menjaga konsistensi harian. Sangat pas dikerjakan saat jam istirahat kantor atau waktu luang 30 menit.')" class="block w-full py-2 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-[12px] font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
+                        </div>
+                    </article>
+                    <article class="w-[70vw] sm:w-[260px] min-w-[70vw] sm:min-w-[260px] bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-100 flex-shrink-0 snap-center sm:snap-start flex flex-col overflow-hidden transition-all duration-300 group">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="https://placehold.co/400x300/101111/FFFFFF?text=Simulasi+Kedinasan" alt="Kedinasan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h3 class="text-brand-charcoal text-sm font-bold mb-1 line-clamp-1">SKD Kedinasan</h3>
+                            <p class="text-gray-500 text-[11px] mb-4 flex-1 line-clamp-2 leading-relaxed">Dirancang khusus untuk target passing grade tinggi sekolah kedinasan.</p>
+                            <button onclick="openTryoutModal('SKD Kedinasan', 'Sekolah Kedinasan', '110 Soal', '100 Menit', '325 Poin', 'Pola soal difokuskan pada ambang batas masuk STAN/STIS/IPDN yang memiliki passing grade berbeda dengan CPNS umum, plus materi Radikalisme ekstra.')" class="block w-full py-2 px-4 bg-brand-light text-brand-emerald border border-brand-emerald/30 text-center text-[12px] font-bold rounded-full hover:bg-brand-emerald hover:text-white transition-colors">Lihat Detail</button>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="absolute top-1/2 -right-4 w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center hover:bg-brand-emerald hover:text-white transition-all text-gray-600 shadow-md z-20 transform -translate-y-1/2 hidden md:flex focus:outline-none" onclick="document.getElementById('paket-slider').scrollBy({left: 300, behavior: 'smooth'})">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="arena" class="py-12 md:py-16 bg-brand-emerald relative overflow-hidden">
         <div class="absolute inset-0 opacity-10">
             <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ffffff"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">Tryout Arena Nasional</h2>
-            <p class="text-green-100 max-w-2xl mx-auto mb-10 text-lg">
-                Uji kemampuan Anda dalam simulasi kompetitif berisi 50 orang setiap minggu. Raih peringkat 1-3 dan menangkan hadiah eksklusif (Merchandise Terbatas & Sertifikat).
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 text-center">
+            <h2 class="text-2xl md:text-3xl text-white mb-3 font-black tracking-tight">Tryout Arena Nasional</h2>
+            <p class="text-green-50 max-w-xl mx-auto mb-8 text-[13px] sm:text-sm font-sans px-2 opacity-90">
+                Uji kemampuan simulasi kompetitif 50 orang setiap minggu. Juara 1-3 menang hadiah eksklusif.
             </p>
-            <div class="inline-block bg-white p-2 rounded-full shadow-2xl">
-                <div class="flex items-center gap-2 sm:gap-4 flex-wrap justify-center">
-                    <span class="px-6 py-2 font-semibold text-gray-800 text-sm sm:text-base">Tiket Pendaftaran: <span class="text-brand-emerald font-bold">Rp 10.000</span></span>
-                    <a href="#" class="bg-brand-emerald text-white px-6 sm:px-8 py-3 rounded-full font-bold hover:bg-brand-dark transition shadow-inner text-sm sm:text-base whitespace-nowrap">Daftar Slot Sekarang</a>
+            <!-- Tombol modern tanpa label rp 10.000 -->
+            <a href="../tryout/arena/arena.html" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-yellow-400 to-yellow-500 text-brand-dark px-10 py-4 rounded-full font-black hover:from-yellow-300 hover:to-yellow-400 transition-all shadow-[0_0_20px_rgba(250,204,21,0.4)] hover:shadow-[0_0_25px_rgba(250,204,21,0.6)] text-sm transform hover:-translate-y-1">
+                Daftar Kompetisi
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <section id="wawasan" class="py-12 md:py-20 bg-white border-t border-gray-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col items-center mb-10 relative z-10 text-center">
+                <h2 class="text-2xl md:text-3xl text-brand-charcoal mb-3">Wawasan</h2>
+                <div class="w-12 h-1 bg-brand-emerald rounded-full mb-3"></div>
+                <p class="text-gray-600 text-[13px] sm:text-sm font-sans">Strategi lulus SKD, berita formasi, dan inspirasi.</p>
+            </div>
+
+            <!-- Dynamic Content (CMS Ready) -->
+            <div class="relative group">
+                <button class="absolute top-1/2 -left-4 w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center hover:bg-brand-emerald hover:text-white transition-all text-gray-600 shadow-md z-20 transform -translate-y-1/2 hidden md:flex focus:outline-none" onclick="document.getElementById('blog-slider').scrollBy({left: -300, behavior: 'smooth'})">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div id="blog-slider" class="flex overflow-x-auto hide-scrollbar gap-4 snap-x snap-mandatory py-2 w-full px-1 scroll-smooth">
+                    <article class="w-[70vw] sm:w-[280px] min-w-[70vw] sm:min-w-[280px] bg-white rounded-2xl shadow-sm border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all hover:shadow-md flex flex-col relative">
+                        <div class="relative h-40 overflow-hidden">
+                            <img src="https://placehold.co/400x250/E2E8F0/475569?text=Tips+TIU" alt="Tips TIU" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-2.5 left-2.5 right-2.5 flex justify-between items-start z-10">
+                                <span class="bg-brand-emerald text-white text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded shadow">Strategi</span>
+                                <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2 py-1 rounded shadow">12 Jul 2026</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h3 class="text-brand-charcoal text-sm font-bold mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Trik Deret Angka 10 Detik</h3>
+                            <p class="text-gray-500 text-[12px] mb-3 line-clamp-2 flex-1">Pelajari 3 pola jitu yang sering keluar agar tidak kehabisan waktu.</p>
+                            <a href="../blog/blog.html" class="text-[11px] font-bold text-brand-emerald mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</a>
+                        </div>
+                    </article>
+                    
+                    <article class="w-[70vw] sm:w-[280px] min-w-[70vw] sm:min-w-[280px] bg-white rounded-2xl shadow-sm border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all hover:shadow-md flex flex-col relative">
+                        <div class="relative h-40 overflow-hidden">
+                            <img src="https://placehold.co/400x250/E2E8F0/475569?text=Materi+TWK" alt="Materi TWK" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-2.5 left-2.5 right-2.5 flex justify-between items-start z-10">
+                                <span class="bg-brand-burgundy text-white text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded shadow">Materi</span>
+                                <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2 py-1 rounded shadow">10 Jul 2026</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h3 class="text-brand-charcoal text-sm font-bold mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Pasal Penting UUD 1945</h3>
+                            <p class="text-gray-500 text-[12px] mb-3 line-clamp-2 flex-1">Tidak perlu hafal semua, ini rangkuman pasal krusial HAM.</p>
+                            <a href="../blog/blog.html" class="text-[11px] font-bold text-brand-emerald mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="w-[70vw] sm:w-[280px] min-w-[70vw] sm:min-w-[280px] bg-white rounded-2xl shadow-sm border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all hover:shadow-md flex flex-col relative">
+                        <div class="relative h-40 overflow-hidden">
+                            <img src="https://placehold.co/400x250/E2E8F0/475569?text=Info+Formasi" alt="Info Formasi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-2.5 left-2.5 right-2.5 flex justify-between items-start z-10">
+                                <span class="bg-gray-700 text-white text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded shadow">Berita</span>
+                                <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2 py-1 rounded shadow">01 Jul 2026</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h3 class="text-brand-charcoal text-sm font-bold mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Instansi Sepi Peminat</h3>
+                            <p class="text-gray-500 text-[12px] mb-3 line-clamp-2 flex-1">Data statistik instansi kurang diminati padahal formasi besar.</p>
+                            <a href="../blog/blog.html" class="text-[11px] font-bold text-brand-emerald mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</a>
+                        </div>
+                    </article>
                 </div>
+
+                <button class="absolute top-1/2 -right-4 w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center hover:bg-brand-emerald hover:text-white transition-all text-gray-600 shadow-md z-20 transform -translate-y-1/2 hidden md:flex focus:outline-none" onclick="document.getElementById('blog-slider').scrollBy({left: 300, behavior: 'smooth'})">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- WAWASAN SECTION -->
-    <section id="wawasan" class="py-24 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 relative">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-charcoal mb-4">Wawasan & Blog</h2>
-                <div class="w-16 h-1 bg-brand-emerald mx-auto rounded-full"></div>
-                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Strategi lulus SKD, berita formasi, dan inspirasi.</p>
-                
-                <div class="hidden sm:flex gap-2 absolute right-0 bottom-0">
-                    <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white transition text-gray-600 hover:text-brand-emerald shadow-sm" onclick="document.getElementById('blog-slider').scrollBy({left: -340, behavior: 'smooth'})">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                    </button>
-                    <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white transition text-gray-600 hover:text-brand-emerald shadow-sm" onclick="document.getElementById('blog-slider').scrollBy({left: 340, behavior: 'smooth'})">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-                </div>
+    <section id="produk" class="py-12 md:py-20 bg-brand-light/40 border-t border-gray-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col items-center mb-10 relative z-10 text-center">
+                <h2 class="text-2xl md:text-3xl text-brand-charcoal mb-3">Produk Rekomendasi</h2>
+                <div class="w-12 h-1 bg-brand-emerald rounded-full mb-3"></div>
+                <p class="text-gray-600 text-[13px] sm:text-sm font-sans max-w-lg">Buku dan perangkat pendukung belajar (Official Affiliate).</p>
             </div>
 
-            <!-- Slider Wawasan -->
-            <div id="blog-slider" class="flex overflow-x-auto hide-scrollbar gap-6 snap-x snap-mandatory pb-8 pt-4 px-4 sm:px-0 w-full">
-                <!-- Blog 1 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all duration-300 flex flex-col relative">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x250/E2E8F0/475569?text=Tips+TIU" alt="Tips TIU" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <!-- Label Kategori dan Waktu (Overlay Modern) -->
-                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                            <span class="bg-brand-emerald text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">Strategi</span>
-                            <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2.5 py-1 rounded-md shadow-sm">12 Jul 2026</span>
+            <div class="relative group">
+                <button class="absolute top-1/2 -left-4 w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center hover:bg-brand-emerald hover:text-white transition-all text-gray-600 shadow-md z-20 transform -translate-y-1/2 hidden md:flex focus:outline-none" onclick="document.getElementById('produk-slider').scrollBy({left: -300, behavior: 'smooth'})">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <!-- Dynamic Content (CMS Ready) -->
+                <div id="produk-slider" class="flex overflow-x-auto hide-scrollbar gap-4 snap-x snap-mandatory py-2 w-full px-1 scroll-smooth items-stretch">
+                    
+                    <!-- Product 1 -->
+                    <div class="w-[60vw] sm:w-[220px] min-w-[60vw] sm:min-w-[220px] flex-shrink-0 snap-center sm:snap-start flex flex-col gap-1.5 group">
+                        <!-- Header / Bingkai Card -->
+                        <div class="flex justify-between items-center px-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-yellow-400 text-[10px]">★★★★★</span>
+                                <span class="text-[9px] text-gray-500 font-medium">(1.2k)</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 text-gray-500">
+                                <svg class="w-3 h-3 text-brand-emerald" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[9px] font-bold uppercase tracking-wider">Shopee: Jakarta</span>
+                            </div>
                         </div>
+                        <article class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden transition-all hover:shadow-md h-full">
+                            <div class="relative h-44 bg-white p-4 flex items-center justify-center">
+                                <img src="https://placehold.co/300x400/E2E8F0/475569?text=Buku+SKD+2026" alt="Buku SKD" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-3 border-t border-gray-50 flex flex-col flex-1">
+                                <h3 class="text-brand-charcoal text-[13px] font-bold mb-1 line-clamp-2 leading-snug">Modul Bebas SKD 2026 Edisi Super Terpadu</h3>
+                                <p class="text-brand-emerald font-black text-sm mb-3 mt-auto">Rp 125.000</p>
+                                <a href="../produk/produk.html" class="block w-full py-2 px-3 bg-white text-brand-charcoal border border-gray-200 text-center text-[11px] font-bold rounded-lg hover:bg-brand-emerald hover:border-brand-emerald hover:text-white transition-colors shadow-sm">Beli Produk</a>
+                            </div>
+                        </article>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 mt-2">
-                        <h3 class="font-bold text-brand-charcoal text-lg mb-2 line-clamp-2 group-hover:text-brand-emerald transition-colors">Trik Cepat Menjawab Soal Deret Angka TIU dalam 10 Detik</h3>
-                        <p class="text-gray-500 text-sm mb-4 line-clamp-3 flex-1">Banyak peserta gagal TIU karena kehabisan waktu di deret angka. Pelajari 3 pola jitu yang sering keluar.</p>
-                        <span class="text-sm font-bold text-brand-emerald mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</span>
-                    </div>
-                </article>
-                <!-- Blog 2 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all duration-300 flex flex-col relative">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x250/E2E8F0/475569?text=Materi+TWK" alt="Materi TWK" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <!-- Label Kategori dan Waktu -->
-                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                            <span class="bg-brand-burgundy text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">Materi</span>
-                            <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2.5 py-1 rounded-md shadow-sm">10 Jul 2026</span>
+
+                    <!-- Product 2 -->
+                    <div class="w-[60vw] sm:w-[220px] min-w-[60vw] sm:min-w-[220px] flex-shrink-0 snap-center sm:snap-start flex flex-col gap-1.5 group">
+                        <div class="flex justify-between items-center px-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-yellow-400 text-[10px]">★★★★☆</span>
+                                <span class="text-[9px] text-gray-500 font-medium">(850)</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 text-gray-500">
+                                <svg class="w-3 h-3 text-brand-emerald" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[9px] font-bold uppercase tracking-wider">Shopee: Bandung</span>
+                            </div>
                         </div>
+                        <article class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden transition-all hover:shadow-md h-full">
+                            <div class="relative h-44 bg-white p-4 flex items-center justify-center">
+                                <img src="https://placehold.co/300x400/E2E8F0/475569?text=Kumpulan+TIU" alt="Buku TIU" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-3 border-t border-gray-50 flex flex-col flex-1">
+                                <h3 class="text-brand-charcoal text-[13px] font-bold mb-1 line-clamp-2 leading-snug">Drilling 1000 Soal TIU Cepat Tepat</h3>
+                                <p class="text-brand-emerald font-black text-sm mb-3 mt-auto">Rp 85.000</p>
+                                <a href="../produk/produk.html" class="block w-full py-2 px-3 bg-white text-brand-charcoal border border-gray-200 text-center text-[11px] font-bold rounded-lg hover:bg-brand-emerald hover:border-brand-emerald hover:text-white transition-colors shadow-sm">Beli Produk</a>
+                            </div>
+                        </article>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 mt-2">
-                        <h3 class="font-bold text-brand-charcoal text-lg mb-2 line-clamp-2 group-hover:text-brand-burgundy transition-colors">Pilar Negara: Poin Penting UUD 1945 yang Wajib Dihapal</h3>
-                        <p class="text-gray-500 text-sm mb-4 line-clamp-3 flex-1">Tidak perlu menghafal seluruh pasal. Kami merangkum pasal-pasal krusial tentang HAM dan kepemerintahan.</p>
-                        <span class="text-sm font-bold text-brand-burgundy mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</span>
-                    </div>
-                </article>
-                <!-- Blog 3 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all duration-300 flex flex-col relative">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x250/E2E8F0/475569?text=Psikologi+TKP" alt="Tips TKP" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                            <span class="bg-brand-gold text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">Psikologi</span>
-                            <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2.5 py-1 rounded-md shadow-sm">05 Jul 2026</span>
+
+                    <!-- Product 3 -->
+                    <div class="w-[60vw] sm:w-[220px] min-w-[60vw] sm:min-w-[220px] flex-shrink-0 snap-center sm:snap-start flex flex-col gap-1.5 group">
+                        <div class="flex justify-between items-center px-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-yellow-400 text-[10px]">★★★★★</span>
+                                <span class="text-[9px] text-gray-500 font-medium">(2.4k)</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 text-gray-500">
+                                <svg class="w-3 h-3 text-brand-emerald" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[9px] font-bold uppercase tracking-wider">Tokped: Jogja</span>
+                            </div>
                         </div>
+                        <article class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden transition-all hover:shadow-md h-full">
+                            <div class="relative h-44 bg-white p-4 flex items-center justify-center">
+                                <img src="https://placehold.co/300x400/E2E8F0/475569?text=Buku+UUD+45" alt="UUD 45" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-3 border-t border-gray-50 flex flex-col flex-1">
+                                <h3 class="text-brand-charcoal text-[13px] font-bold mb-1 line-clamp-2 leading-snug">UUD 1945 & Amandemen Saku (Wajib TWK)</h3>
+                                <p class="text-brand-emerald font-black text-sm mb-3 mt-auto">Rp 15.000</p>
+                                <a href="../produk/produk.html" class="block w-full py-2 px-3 bg-white text-brand-charcoal border border-gray-200 text-center text-[11px] font-bold rounded-lg hover:bg-brand-emerald hover:border-brand-emerald hover:text-white transition-colors shadow-sm">Beli Produk</a>
+                            </div>
+                        </article>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 mt-2">
-                        <h3 class="font-bold text-brand-charcoal text-lg mb-2 line-clamp-2 group-hover:text-brand-gold transition-colors">Cara Mengurai Soal TKP Panjang Agar Tidak Terjebak</h3>
-                        <p class="text-gray-500 text-sm mb-4 line-clamp-3 flex-1">Soal TKP terkenal dengan teks panjang. Temukan keyword orientasi pelayanan untuk langsung bidik opsi bernilai 5 poin.</p>
-                        <span class="text-sm font-bold text-brand-gold mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</span>
-                    </div>
-                </article>
-                <!-- Blog 4 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all duration-300 flex flex-col relative">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x250/E2E8F0/475569?text=Info+Formasi" alt="Info Formasi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                            <span class="bg-gray-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">Berita</span>
-                            <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2.5 py-1 rounded-md shadow-sm">01 Jul 2026</span>
+
+                    <!-- Product 4 -->
+                    <div class="w-[60vw] sm:w-[220px] min-w-[60vw] sm:min-w-[220px] flex-shrink-0 snap-center sm:snap-start flex flex-col gap-1.5 group">
+                        <div class="flex justify-between items-center px-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-yellow-400 text-[10px]">★★★★★</span>
+                                <span class="text-[9px] text-gray-500 font-medium">(5.1k)</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 text-gray-500">
+                                <svg class="w-3 h-3 text-brand-emerald" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[9px] font-bold uppercase tracking-wider">Shopee Mall</span>
+                            </div>
                         </div>
+                        <article class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden transition-all hover:shadow-md h-full">
+                            <div class="relative h-44 bg-white p-4 flex items-center justify-center">
+                                <img src="https://placehold.co/300x400/E2E8F0/475569?text=Mouse+Silent" alt="Mouse" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-3 border-t border-gray-50 flex flex-col flex-1">
+                                <h3 class="text-brand-charcoal text-[13px] font-bold mb-1 line-clamp-2 leading-snug">Wireless Mouse Silent Click (Cocok Tryout)</h3>
+                                <p class="text-brand-emerald font-black text-sm mb-3 mt-auto">Rp 65.000</p>
+                                <a href="../produk/produk.html" class="block w-full py-2 px-3 bg-white text-brand-charcoal border border-gray-200 text-center text-[11px] font-bold rounded-lg hover:bg-brand-emerald hover:border-brand-emerald hover:text-white transition-colors shadow-sm">Beli Produk</a>
+                            </div>
+                        </article>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 mt-2">
-                        <h3 class="font-bold text-brand-charcoal text-lg mb-2 line-clamp-2 group-hover:text-gray-700 transition-colors">Prediksi Instansi Sepi Peminat Tahun Ini</h3>
-                        <p class="text-gray-500 text-sm mb-4 line-clamp-3 flex-1">Data statistik menunjukkan beberapa instansi ini kurang diminati padahal menawarkan formasi besar.</p>
-                        <span class="text-sm font-bold text-gray-700 mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</span>
-                    </div>
-                </article>
-                <!-- Blog 5 -->
-                <article class="min-w-[85vw] sm:min-w-[320px] max-w-[320px] bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 flex-shrink-0 snap-center sm:snap-start group cursor-pointer overflow-hidden transition-all duration-300 flex flex-col relative">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://placehold.co/400x250/E2E8F0/475569?text=Kisah+Sukses" alt="Kisah Sukses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                            <span class="bg-brand-charcoal text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">Inspirasi</span>
-                            <span class="bg-black/60 text-white backdrop-blur-md text-[10px] font-medium px-2.5 py-1 rounded-md shadow-sm">28 Jun 2026</span>
+
+                    <!-- Product 5 -->
+                    <div class="w-[60vw] sm:w-[220px] min-w-[60vw] sm:min-w-[220px] flex-shrink-0 snap-center sm:snap-start flex flex-col gap-1.5 group">
+                        <div class="flex justify-between items-center px-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-yellow-400 text-[10px]">★★★★☆</span>
+                                <span class="text-[9px] text-gray-500 font-medium">(430)</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 text-gray-500">
+                                <svg class="w-3 h-3 text-brand-emerald" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                                <span class="text-[9px] font-bold uppercase tracking-wider">Tokped: SBY</span>
+                            </div>
                         </div>
+                        <article class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden transition-all hover:shadow-md h-full">
+                            <div class="relative h-44 bg-white p-4 flex items-center justify-center">
+                                <img src="https://placehold.co/300x400/E2E8F0/475569?text=Stand+Laptop" alt="Stand Laptop" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-3 border-t border-gray-50 flex flex-col flex-1">
+                                <h3 class="text-brand-charcoal text-[13px] font-bold mb-1 line-clamp-2 leading-snug">Aluminium Laptop Stand Ergonomis</h3>
+                                <p class="text-brand-emerald font-black text-sm mb-3 mt-auto">Rp 99.000</p>
+                                <a href="../produk/produk.html" class="block w-full py-2 px-3 bg-white text-brand-charcoal border border-gray-200 text-center text-[11px] font-bold rounded-lg hover:bg-brand-emerald hover:border-brand-emerald hover:text-white transition-colors shadow-sm">Beli Produk</a>
+                            </div>
+                        </article>
                     </div>
-                    <div class="p-6 flex flex-col flex-1 mt-2">
-                        <h3 class="font-bold text-brand-charcoal text-lg mb-2 line-clamp-2 group-hover:text-brand-charcoal transition-colors">Dari Honorer Menjadi ASN: Rahasia Konsistensi</h3>
-                        <p class="text-gray-500 text-sm mb-4 line-clamp-3 flex-1">Membagi waktu antara kerja shift dan belajar CPNS bukan hal mustahil. Kisah nyata pengguna Cerdasify.</p>
-                        <span class="text-sm font-bold text-brand-charcoal mt-auto inline-flex items-center gap-1 group-hover:gap-2 transition-all">Baca Selengkapnya &rarr;</span>
-                    </div>
-                </article>
+
+                </div>
+
+                <button class="absolute top-1/2 -right-4 w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center hover:bg-brand-emerald hover:text-white transition-all text-gray-600 shadow-md z-20 transform -translate-y-1/2 hidden md:flex focus:outline-none" onclick="document.getElementById('produk-slider').scrollBy({left: 300, behavior: 'smooth'})">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- TESTIMONI SECTION -->
-    <section class="py-24 bg-white overflow-hidden w-full">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-charcoal mb-4">Testimoni</h2>
-                <div class="w-16 h-1 bg-brand-emerald mx-auto rounded-full"></div>
-                <p class="mt-4 text-gray-600">Bukti nyata dari mereka yang telah merasakan dampaknya.</p>
+    <section id="testimoni" class="py-12 md:py-16 bg-gray-50 overflow-hidden w-full border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl text-brand-charcoal mb-3">Testimoni</h2>
+                <div class="w-12 h-1 bg-brand-emerald mx-auto rounded-full"></div>
             </div>
         </div>
-
+        <!-- Marquee Seamless (tanpa jeda, tanpa hover pause) -->
         <div class="marquee-container">
-            <div class="marquee-content py-4">
-                <!-- Testi 1 -->
-                <div class="bg-brand-emerald p-6 sm:p-8 rounded-2xl border border-brand-dark shadow-lg relative w-[280px] sm:w-[350px] md:w-[400px] flex-shrink-0 flex flex-col group hover:-translate-y-1 transition-transform duration-300">
-                    <svg class="absolute top-6 right-6 w-10 h-10 text-brand-dark opacity-30 z-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                    <div class="text-yellow-400 flex gap-1 mb-4 relative z-10">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <span class="text-white font-bold ml-1 text-sm">5.0</span>
-                    </div>
-                    <p class="text-green-50 mb-6 italic leading-relaxed flex-1 text-sm sm:text-base relative z-10">"Generator Soalnya gila! Modul 100 halaman jadi tryout 110 soal dalam hitungan detik. Menghemat waktu belajar saya drastis."</p>
-                    <div class="flex items-center gap-4 mt-auto relative z-10">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold">A</div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm sm:text-base">Ahmad Fauzi</h4>
-                            <p class="text-xs text-green-200">Alumni CPNS 2023</p>
-                        </div>
+            <div class="marquee-content py-2">
+                <div class="bg-brand-emerald p-5 rounded-2xl shadow-sm w-[260px] sm:w-[320px] flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 flex gap-1 mb-2"><span class="text-white font-bold text-[11px]">5.0 ★</span></div>
+                    <p class="text-white mb-4 italic leading-relaxed flex-1 text-[12px]">"Modul 100 halaman jadi tryout dalam hitungan detik. Benar-benar hemat waktu."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <div class="w-8 h-8 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold text-xs">A</div>
+                        <div><h4 class="text-white text-[12px] font-bold">Ahmad Fauzi</h4><p class="text-[10px] text-green-200">Alumni CPNS</p></div>
                     </div>
                 </div>
-                <!-- Testi 2 -->
-                <div class="bg-brand-emerald p-6 sm:p-8 rounded-2xl border border-brand-dark shadow-lg relative w-[280px] sm:w-[350px] md:w-[400px] flex-shrink-0 flex flex-col group hover:-translate-y-1 transition-transform duration-300">
-                    <svg class="absolute top-6 right-6 w-10 h-10 text-brand-dark opacity-30 z-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                    <div class="text-yellow-400 flex gap-1 mb-4 relative z-10">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <span class="text-white font-bold ml-1 text-sm">4.9</span>
-                    </div>
-                    <p class="text-green-50 mb-6 italic leading-relaxed flex-1 text-sm sm:text-base relative z-10">"UI Simulasi CAT bener-bener mirip 100% sama BKN. Pas ujian beneran, saya udah ngga kagok lagi liat interface-nya. Mental aman!"</p>
-                    <div class="flex items-center gap-4 mt-auto relative z-10">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold">S</div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm sm:text-base">Siti Rahma</h4>
-                            <p class="text-xs text-green-200">ASN Kemenkeu</p>
-                        </div>
+                <div class="bg-brand-emerald p-5 rounded-2xl shadow-sm w-[260px] sm:w-[320px] flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 flex gap-1 mb-2"><span class="text-white font-bold text-[11px]">4.9 ★</span></div>
+                    <p class="text-white mb-4 italic leading-relaxed flex-1 text-[12px]">"UI Simulasi CAT mirip 100% sama BKN. Pas ujian beneran udah ga kagok lagi!"</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <div class="w-8 h-8 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold text-xs">S</div>
+                        <div><h4 class="text-white text-[12px] font-bold">Siti Rahma</h4><p class="text-[10px] text-green-200">ASN Kemenkeu</p></div>
                     </div>
                 </div>
-                <!-- Testi 3 -->
-                <div class="bg-brand-emerald p-6 sm:p-8 rounded-2xl border border-brand-dark shadow-lg relative w-[280px] sm:w-[350px] md:w-[400px] flex-shrink-0 flex flex-col group hover:-translate-y-1 transition-transform duration-300">
-                    <svg class="absolute top-6 right-6 w-10 h-10 text-brand-dark opacity-30 z-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                    <div class="text-yellow-400 flex gap-1 mb-4 relative z-10">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <span class="text-white font-bold ml-1 text-sm">5.0</span>
-                    </div>
-                    <p class="text-green-50 mb-6 italic leading-relaxed flex-1 text-sm sm:text-base relative z-10">"Chat AI ngebantu banget pas saya mentok di soal TIU. Penjelasannya step-by-step kaya diajarin tutor pribadi jam 2 pagi sekalipun."</p>
-                    <div class="flex items-center gap-4 mt-auto relative z-10">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold">B</div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm sm:text-base">Budi Santoso</h4>
-                            <p class="text-xs text-green-200">Member Premium</p>
-                        </div>
+                <div class="bg-brand-emerald p-5 rounded-2xl shadow-sm w-[260px] sm:w-[320px] flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 flex gap-1 mb-2"><span class="text-white font-bold text-[11px]">5.0 ★</span></div>
+                    <p class="text-white mb-4 italic leading-relaxed flex-1 text-[12px]">"Chat AI ngebantu banget pas mentok di TIU. Kaya diajarin tutor jam 2 pagi."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <div class="w-8 h-8 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold text-xs">B</div>
+                        <div><h4 class="text-white text-[12px] font-bold">Budi Santoso</h4><p class="text-[10px] text-green-200">Member Premium</p></div>
                     </div>
                 </div>
-
-                <!-- Duplikat untuk animasi Seamless Looping agar tidak pernah kosong -->
-                <div class="bg-brand-emerald p-6 sm:p-8 rounded-2xl border border-brand-dark shadow-lg relative w-[280px] sm:w-[350px] md:w-[400px] flex-shrink-0 flex flex-col group hover:-translate-y-1 transition-transform duration-300" aria-hidden="true">
-                    <svg class="absolute top-6 right-6 w-10 h-10 text-brand-dark opacity-30 z-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                    <div class="text-yellow-400 flex gap-1 mb-4 relative z-10">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <span class="text-white font-bold ml-1 text-sm">5.0</span>
-                    </div>
-                    <p class="text-green-50 mb-6 italic leading-relaxed flex-1 text-sm sm:text-base relative z-10">"Generator Soalnya gila! Modul 100 halaman jadi tryout 110 soal dalam hitungan detik. Menghemat waktu belajar saya drastis."</p>
-                    <div class="flex items-center gap-4 mt-auto relative z-10">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold">A</div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm sm:text-base">Ahmad Fauzi</h4>
-                            <p class="text-xs text-green-200">Alumni CPNS 2023</p>
-                        </div>
+                <!-- Duplicate Set untuk Seamless Loop -->
+                <div class="bg-brand-emerald p-5 rounded-2xl shadow-sm w-[260px] sm:w-[320px] flex-shrink-0 flex flex-col" aria-hidden="true">
+                    <div class="text-yellow-400 flex gap-1 mb-2"><span class="text-white font-bold text-[11px]">5.0 ★</span></div>
+                    <p class="text-white mb-4 italic leading-relaxed flex-1 text-[12px]">"Modul 100 halaman jadi tryout dalam hitungan detik. Benar-benar hemat waktu."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <div class="w-8 h-8 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold text-xs">A</div>
+                        <div><h4 class="text-white text-[12px] font-bold">Ahmad Fauzi</h4><p class="text-[10px] text-green-200">Alumni CPNS</p></div>
                     </div>
                 </div>
-                <div class="bg-brand-emerald p-6 sm:p-8 rounded-2xl border border-brand-dark shadow-lg relative w-[280px] sm:w-[350px] md:w-[400px] flex-shrink-0 flex flex-col group hover:-translate-y-1 transition-transform duration-300" aria-hidden="true">
-                    <svg class="absolute top-6 right-6 w-10 h-10 text-brand-dark opacity-30 z-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                    <div class="text-yellow-400 flex gap-1 mb-4 relative z-10">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <span class="text-white font-bold ml-1 text-sm">4.9</span>
-                    </div>
-                    <p class="text-green-50 mb-6 italic leading-relaxed flex-1 text-sm sm:text-base relative z-10">"UI Simulasi CAT bener-bener mirip 100% sama BKN. Pas ujian beneran, saya udah ngga kagok lagi liat interface-nya. Mental aman!"</p>
-                    <div class="flex items-center gap-4 mt-auto relative z-10">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold">S</div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm sm:text-base">Siti Rahma</h4>
-                            <p class="text-xs text-green-200">ASN Kemenkeu</p>
-                        </div>
+                <div class="bg-brand-emerald p-5 rounded-2xl shadow-sm w-[260px] sm:w-[320px] flex-shrink-0 flex flex-col" aria-hidden="true">
+                    <div class="text-yellow-400 flex gap-1 mb-2"><span class="text-white font-bold text-[11px]">4.9 ★</span></div>
+                    <p class="text-white mb-4 italic leading-relaxed flex-1 text-[12px]">"UI Simulasi CAT mirip 100% sama BKN. Pas ujian beneran udah ga kagok lagi!"</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <div class="w-8 h-8 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold text-xs">S</div>
+                        <div><h4 class="text-white text-[12px] font-bold">Siti Rahma</h4><p class="text-[10px] text-green-200">ASN Kemenkeu</p></div>
                     </div>
                 </div>
-                <div class="bg-brand-emerald p-6 sm:p-8 rounded-2xl border border-brand-dark shadow-lg relative w-[280px] sm:w-[350px] md:w-[400px] flex-shrink-0 flex flex-col group hover:-translate-y-1 transition-transform duration-300" aria-hidden="true">
-                    <svg class="absolute top-6 right-6 w-10 h-10 text-brand-dark opacity-30 z-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                    <div class="text-yellow-400 flex gap-1 mb-4 relative z-10">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <span class="text-white font-bold ml-1 text-sm">5.0</span>
-                    </div>
-                    <p class="text-green-50 mb-6 italic leading-relaxed flex-1 text-sm sm:text-base relative z-10">"Chat AI ngebantu banget pas saya mentok di soal TIU. Penjelasannya step-by-step kaya diajarin tutor pribadi jam 2 pagi sekalipun."</p>
-                    <div class="flex items-center gap-4 mt-auto relative z-10">
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold">B</div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm sm:text-base">Budi Santoso</h4>
-                            <p class="text-xs text-green-200">Member Premium</p>
-                        </div>
+                <div class="bg-brand-emerald p-5 rounded-2xl shadow-sm w-[260px] sm:w-[320px] flex-shrink-0 flex flex-col" aria-hidden="true">
+                    <div class="text-yellow-400 flex gap-1 mb-2"><span class="text-white font-bold text-[11px]">5.0 ★</span></div>
+                    <p class="text-white mb-4 italic leading-relaxed flex-1 text-[12px]">"Chat AI ngebantu banget pas mentok di TIU. Kaya diajarin tutor jam 2 pagi."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <div class="w-8 h-8 bg-white text-brand-emerald rounded-full flex items-center justify-center font-bold text-xs">B</div>
+                        <div><h4 class="text-white text-[12px] font-bold">Budi Santoso</h4><p class="text-[10px] text-green-200">Member Premium</p></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section class="py-24 bg-gray-50 border-t border-gray-200">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-extrabold text-brand-charcoal mb-4">FAQ</h2>
-                <div class="w-16 h-1 bg-brand-emerald mx-auto rounded-full"></div>
-                <p class="text-gray-600 mt-4">Pertanyaan yang sering diajukan.</p>
+    <footer class="bg-brand-charcoal pt-16 pb-6 border-t-4 border-brand-emerald">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12 items-start justify-items-start lg:justify-items-center">
+                <!-- Kolom Kiri -->
+                <div class="lg:w-full">
+                    <h3 class="text-2xl font-black text-white tracking-widest mb-4 font-['Inter']">CERDASIFY<span class="text-brand-emerald">.</span></h3>
+                    <p class="text-gray-400 text-[13px] leading-relaxed mb-6 max-w-sm">Platform edukasi SKD adaptif. Memadukan teknologi AI mutakhir dan simulasi ujian nyata.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:text-white transition-all transform hover:-translate-y-1" aria-label="Instagram">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-[#25D366] hover:text-white transition-all transform hover:-translate-y-1" aria-label="WhatsApp">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-[#EA4335] hover:text-white transition-all transform hover:-translate-y-1" aria-label="Email">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigasi Footer disamakan dengan navbar atas -->
+                <div class="lg:w-full">
+                    <h4 class="text-white text-[12px] font-bold mb-4 uppercase tracking-wider">Eksplorasi</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#visimisi" class="text-gray-400 hover:text-brand-emerald text-[13px] transition">Tentang</a></li>
+                        <li><a href="#fitur" class="text-gray-400 hover:text-brand-emerald text-[13px] transition">Keunggulan</a></li>
+                        <li><a href="#katalog" class="text-gray-400 hover:text-brand-emerald text-[13px] transition">Tryout</a></li>
+                    </ul>
+                </div>
+                <div class="lg:w-full">
+                    <h4 class="text-white text-[12px] font-bold mb-4 uppercase tracking-wider">Layanan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#wawasan" class="text-gray-400 hover:text-brand-emerald text-[13px] transition">Wawasan</a></li>
+                        <li><a href="#produk" class="text-gray-400 hover:text-brand-emerald text-[13px] transition">Produk</a></li>
+                        <li><a href="#testimoni" class="text-gray-400 hover:text-brand-emerald text-[13px] transition">Testimoni</a></li>
+                    </ul>
+                </div>
             </div>
             
-            <div class="space-y-4">
-                <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 group">
-                    <summary class="font-semibold text-gray-900 cursor-pointer flex justify-between items-center">
-                        Apakah Tryout Arena benar-benar berhadiah?
-                        <span class="text-brand-emerald group-open:rotate-180 transition-transform">▼</span>
-                    </summary>
-                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Ya! Untuk juara 1-3 setiap minggunya akan mendapatkan merchandise eksklusif *Limited Edition* dari Cerdasify dan e-Sertifikat resmi.</p>
-                </details>
-                <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 group">
-                    <summary class="font-semibold text-gray-900 cursor-pointer flex justify-between items-center">
-                        Bagaimana cara kerja AI Generator Soal?
-                        <span class="text-brand-emerald group-open:rotate-180 transition-transform">▼</span>
-                    </summary>
-                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Cukup unggah file PDF/Word materi rangkuman Anda. AI kami akan memproses konteksnya dan menciptakan soal pilihan ganda standar BKN secara instan.</p>
-                </details>
-                <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 group">
-                    <summary class="font-semibold text-gray-900 cursor-pointer flex justify-between items-center">
-                        Apakah UI Simulasi 100% mirip CAT BKN?
-                        <span class="text-brand-emerald group-open:rotate-180 transition-transform">▼</span>
-                    </summary>
-                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Betul. Tata letak, warna indikator (ragu-ragu/terjawab), tombol navigasi, hingga peletakan *timer* didesain semirip mungkin dengan aplikasi asli BKN.</p>
-                </details>
-                <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 group">
-                    <summary class="font-semibold text-gray-900 cursor-pointer flex justify-between items-center">
-                        Apakah Cerdasify bisa diakses lewat HP?
-                        <span class="text-brand-emerald group-open:rotate-180 transition-transform">▼</span>
-                    </summary>
-                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Tentu saja. Platform kami didesain responsif untuk digunakan di Smartphone, Tablet, maupun Laptop.</p>
-                </details>
-                <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 group">
-                    <summary class="font-semibold text-gray-900 cursor-pointer flex justify-between items-center">
-                        Metode pembayaran apa saja yang didukung?
-                        <span class="text-brand-emerald group-open:rotate-180 transition-transform">▼</span>
-                    </summary>
-                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Kami menerima berbagai metode pembayaran termasuk Bank Transfer, e-Wallet (GoPay, OVO, Dana, ShopeePay), dan QRIS.</p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-brand-charcoal pt-20 pb-8 border-t-4 border-brand-emerald relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-                <div class="lg:col-span-1">
-                    <!-- Footer Logo -->
-                    <a href="#" class="text-2xl font-bold text-white tracking-tight flex items-center gap-3 mb-6">
-                        <img src="logoutama.webp" alt="Logo Cerdasify" class="h-12 w-auto brightness-0 invert">
-                    </a>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                        Platform edukasi SKD adaptif. Memadukan teknologi AI mutakhir dan simulasi ujian nyata untuk melahirkan ASN unggulan Indonesia.
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-emerald hover:text-white transition-colors" aria-label="Instagram">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-emerald hover:text-white transition-colors" aria-label="WhatsApp">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.386 0 12.031c0 2.124.553 4.195 1.605 6.02L.055 23.633l5.723-1.498a12 12 0 006.253 1.745c6.646 0 12.031-5.385 12.031-12.03S18.677 0 12.031 0zm3.896 17.15c-.19.535-1.11 1.01-1.536 1.055-.426.046-1.02.106-3.218-.8-2.656-1.096-4.364-3.818-4.498-3.996-.134-.179-1.074-1.43-1.074-2.727 0-1.297.674-1.936.91-2.186.236-.25.51-.312.678-.312.17 0 .34 0 .488.006.155.006.363-.058.552.4.202.486.697 1.698.758 1.819.062.122.103.265.02.443-.082.178-.124.288-.246.432-.123.143-.26.313-.37.42-.124.12-.253.25-.11.498.14.248.625 1.037 1.343 1.68.924.831 1.7 1.085 1.94 1.206.24.12.38.1.522-.055.143-.156.613-.71.776-.957.164-.247.328-.206.548-.123.22.083 1.393.657 1.632.777.24.12.398.179.458.28.06.1.06.58-.13 1.114z"/></svg>
-                        </a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-5 uppercase text-sm tracking-wider">Perusahaan</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#visimisi" class="text-gray-400 hover:text-brand-emerald transition text-sm flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>Tentang Kami</a></li>
-                        <li><a href="#fitur" class="text-gray-400 hover:text-brand-emerald transition text-sm flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>Fitur & Layanan</a></li>
-                        <li><a href="#katalog" class="text-gray-400 hover:text-brand-emerald transition text-sm flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>Katalog Tryout</a></li>
-                        <li><a href="#wawasan" class="text-gray-400 hover:text-brand-emerald transition text-sm flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>Blog & Artikel</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-5 uppercase text-sm tracking-wider">Hubungi Kami</h4>
-                    <ul class="space-y-4 text-sm text-gray-400">
-                        <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-brand-emerald flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span>Gedung Inovasi Lt. 4<br>Jl. Teknologi No. 88, Jakarta Selatan, 12345</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <svg class="w-5 h-5 text-brand-emerald flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                            <span>halo@cerdasify.id</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <svg class="w-5 h-5 text-brand-emerald flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                            <span>+62 812-3456-7890</span>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-5 uppercase text-sm tracking-wider">Buletin Kami</h4>
-                    <p class="text-gray-400 text-sm mb-4">Dapatkan tips SKD dan info formasi terbaru langsung ke email Anda.</p>
-                    <form class="flex" onsubmit="event.preventDefault()">
-                        <input type="email" placeholder="Email Anda" class="w-full bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-brand-emerald text-sm border border-gray-700" required>
-                        <button type="submit" class="bg-brand-emerald text-white px-4 py-2 rounded-r-lg hover:bg-brand-dark transition-colors font-medium text-sm border border-brand-emerald">Kirim</button>
-                    </form>
-                </div>
-            </div>
-            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500 text-sm">© 2026 Cerdasify. Hak Cipta Dilindungi.</p>
-                <div class="flex space-x-6 text-sm text-gray-500">
-                    <a href="#" class="hover:text-white transition">Kebijakan Privasi</a>
-                    <a href="#" class="hover:text-white transition">Syarat & Ketentuan</a>
+            <div class="border-t border-gray-800 pt-5 flex flex-col md:flex-row justify-between items-center gap-3 text-[11px] text-gray-500">
+                <p>© 2026 Cerdasify. Hak Cipta Dilindungi.</p>
+                <div class="flex space-x-4">
+                    <a href="../privasi/privasi.html" class="hover:text-white transition">Kebijakan Privasi</a>
+                    <a href="../syarat/syarat.html" class="hover:text-white transition">Syarat & Ketentuan</a>
+                    <!-- Hidden link to admin portal -->
+                    <a href="../dashboard/dashboard.html" class="sr-only">Admin Portal</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- MODAL POPUP TRYOUT (CMS Ready) -->
     <div id="tryout-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 modal-overlay">
-        <!-- Backdrop -->
-        <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity"></div>
-        
-        <!-- Modal Content -->
-        <div class="modal-content relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl flex flex-col z-10 overflow-hidden text-left">
-            
-            <!-- Header Modal -->
-            <div class="bg-brand-light p-6 sm:p-8 border-b border-gray-100 flex justify-between items-start">
-                <div class="pr-8">
-                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-brand-charcoal mb-3 leading-tight">Nama Tryout</h3>
-                    <span id="modal-category" class="inline-block bg-brand-emerald text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">Kategori Tryout</span>
+        <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity" onclick="closeTryoutModal()"></div>
+        <div class="modal-content relative bg-white rounded-3xl shadow-2xl w-full max-w-xl flex flex-col z-10 overflow-hidden text-left mx-2">
+            <div class="bg-brand-light p-5 sm:p-6 border-b border-gray-100 flex justify-between items-start">
+                <div>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-brand-charcoal mb-2">Nama Tryout</h3>
+                    <span id="modal-category" class="inline-block bg-brand-emerald text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-sm">Kategori</span>
                 </div>
-                <button onclick="closeTryoutModal()" class="text-gray-400 hover:text-gray-600 transition p-2 bg-white hover:bg-gray-100 rounded-full shadow-sm flex-shrink-0" aria-label="Tutup">
+                <button onclick="closeTryoutModal()" class="text-gray-400 hover:text-white p-2 bg-white hover:bg-red-500 rounded-full shadow-sm hover:shadow-lg transform hover:scale-110 hover:rotate-90 transition-all duration-300 focus:outline-none">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 bg-white overflow-y-auto max-h-[70vh]">
+                <p id="modal-desc" class="text-gray-600 text-[13px] sm:text-sm leading-relaxed mb-5"></p>
+                
+                <h4 class="font-bold text-brand-charcoal text-[13px] sm:text-sm mb-3">Fasilitas Ujian:</h4>
+                <ul class="space-y-2.5 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                    <li class="flex items-start gap-2 text-[12px] sm:text-[13px] text-gray-700">
+                        <svg class="w-4 h-4 text-brand-emerald flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Akses layout ujian (CAT) persis seperti BKN Pusat.
+                    </li>
+                    <li class="flex items-start gap-2 text-[12px] sm:text-[13px] text-gray-700">
+                        <svg class="w-4 h-4 text-brand-emerald flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Pembahasan teks detail, video, & Akses AI Chat 24 Jam.
+                    </li>
+                    <li class="flex items-start gap-2 text-[12px] sm:text-[13px] text-gray-700">
+                        <svg class="w-4 h-4 text-brand-emerald flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Statistik Radar dan Peringkat Skala Nasional.
+                    </li>
+                </ul>
+
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="text-center p-3 bg-white rounded-xl border border-gray-200 shadow-sm"><p class="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-wider">Soal</p><p id="modal-soal" class="font-black text-brand-charcoal text-sm sm:text-base mt-1">110</p></div>
+                    <div class="text-center p-3 bg-white rounded-xl border border-gray-200 shadow-sm"><p class="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-wider">Waktu</p><p id="modal-waktu" class="font-black text-brand-charcoal text-sm sm:text-base mt-1">100m</p></div>
+                    <div class="text-center p-3 bg-white rounded-xl border border-gray-200 shadow-sm"><p class="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-wider">PG</p><p id="modal-pg" class="font-black text-brand-charcoal text-sm sm:text-base mt-1">311</p></div>
+                </div>
+                <a href="../tryout/cat/tryout.html" class="block w-full py-3 sm:py-3.5 px-6 bg-brand-emerald text-white font-bold rounded-full hover:bg-brand-dark shadow-md transition-all text-center text-[13px] sm:text-sm transform hover:-translate-y-1">Mulai Mengerjakan</a>
+            </div>
+        </div>
+    </div>
+
+    <button id="ai-floating-btn" class="fixed bottom-6 right-6 w-14 h-14 bg-brand-emerald text-white rounded-full shadow-2xl flex items-center justify-center z-40 hover:bg-brand-dark transition-all duration-300 ai-float border-2 border-white ring-4 ring-brand-emerald/20 focus:outline-none" aria-label="Tanya AI">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+    </button>
+
+    <!-- AI Chat Overlay (Modal Tengah Lega) -->
+    <div id="ai-chat-overlay" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-gray-900/70 backdrop-blur-sm transition-all duration-300 opacity-0 hidden">
+        <div id="ai-chat-window" class="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl h-[85vh] max-h-[700px] flex flex-col transform scale-95 transition-transform duration-300">
+            <!-- Header -->
+            <div class="bg-brand-emerald text-white p-4 flex justify-between items-center rounded-t-3xl shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center border border-white/30">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.415-1.414 3 3 0 01-4.242 0 1 1 0 00-1.415 1.414 5 5 0 007.072 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm leading-tight">Cerdasify AI Assistant</h4>
+                        <span class="text-[11px] text-green-200 font-medium">Online 24/7 - Siap membantu bahas soal!</span>
+                    </div>
+                </div>
+                <button id="ai-close-btn" class="text-white hover:text-red-300 transition-colors transform hover:rotate-90 duration-300 p-1.5 focus:outline-none bg-white/10 rounded-full">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             
-            <!-- Body Modal -->
-            <div class="p-6 sm:p-8 bg-white overflow-y-auto max-h-[70vh]">
-                
-                <!-- Kolom Data CMS (Grid Info) -->
-                <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8 pb-8 border-b border-gray-100">
-                    <div class="text-center p-4 bg-gray-50 rounded-2xl border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-sm">
-                        <svg class="w-7 h-7 mx-auto text-brand-emerald mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-                        <p class="text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">Jumlah Soal</p>
-                        <p id="modal-soal" class="font-bold text-brand-charcoal text-base sm:text-lg">110 Soal</p>
-                    </div>
-                    <div class="text-center p-4 bg-gray-50 rounded-2xl border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-sm">
-                        <svg class="w-7 h-7 mx-auto text-brand-emerald mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <p class="text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">Waktu</p>
-                        <p id="modal-waktu" class="font-bold text-brand-charcoal text-base sm:text-lg">100 Menit</p>
-                    </div>
-                    <div class="text-center p-4 bg-gray-50 rounded-2xl border border-gray-100 transition-transform hover:-translate-y-1 hover:shadow-sm">
-                        <svg class="w-7 h-7 mx-auto text-brand-emerald mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-                        <p class="text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">Passing Grade</p>
-                        <p id="modal-pg" class="font-bold text-brand-charcoal text-base sm:text-lg">311 Poin</p>
-                    </div>
-                </div>
-                
-                <!-- Deskripsi HTML (Dari CMS) -->
-                <div id="modal-desc" class="text-gray-600 text-[15px] sm:text-base leading-relaxed mb-8 prose prose-emerald max-w-none">
-                    Detail informasi akan di-render di sini oleh sistem CMS.
-                </div>
-                
-                <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row gap-4 mt-auto pt-2">
-                    <button onclick="closeTryoutModal()" class="w-full sm:w-auto py-3.5 px-8 bg-gray-50 text-gray-700 font-bold rounded-full hover:bg-gray-200 transition border border-gray-200 text-center">Tutup</button>
-                    <!-- Mengarah ke halaman pendaftaran/pembayaran nantinya -->
-                    <a href="#" class="w-full flex-1 py-3.5 px-8 bg-brand-emerald text-white font-bold rounded-full hover:bg-brand-dark shadow-md hover:shadow-xl transition text-center flex items-center justify-center gap-2">
-                        Daftar
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
-                </div>
+            <!-- Chat Body -->
+            <div id="ai-chat-body" class="flex-1 p-5 overflow-y-auto bg-[#f8fafc] flex flex-col gap-4 text-[13px] sm:text-sm w-full hide-scrollbar">
+                <div class="bg-white border border-gray-100 p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] self-start text-gray-700 leading-relaxed">Halo! Ada soal CPNS yang bikin bingung? Ketik aja atau upload gambarnya ya. Saya spesialis TIU dan penalaran.</div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="p-3 bg-white border-t border-gray-100 flex items-center gap-2 rounded-b-3xl w-full">
+                <button class="text-gray-400 hover:text-brand-emerald p-2 rounded-full hover:bg-gray-100 transition-colors focus:outline-none" title="Upload Gambar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                </button>
+                <input type="text" id="ai-chat-input" placeholder="Tanya rumus/soal di sini..." class="flex-1 bg-gray-100 px-4 py-3 rounded-full text-[13px] sm:text-sm outline-none focus:ring-2 focus:ring-brand-emerald/50 border border-transparent transition-all">
+                <button id="ai-send-btn" class="bg-brand-emerald text-white p-3 rounded-full hover:bg-brand-dark transition-colors shadow-md focus:outline-none">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </button>
             </div>
         </div>
     </div>
 
     <script>
-        // 1. Navbar Hide/Show
+        // Navbar Scroll
         const navbar = document.getElementById('navbar');
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
         let lastScrollTop = 0;
-
-        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
         window.addEventListener('scroll', () => {
             let st = window.pageYOffset || document.documentElement.scrollTop;
-            if (st <= 100) { navbar.classList.remove('navbar-hidden'); } 
-            else if (st > lastScrollTop) { navbar.classList.add('navbar-hidden'); mobileMenu.classList.add('hidden'); } 
+            if (st <= 80) { navbar.classList.remove('navbar-hidden'); } 
+            else if (st > lastScrollTop) { navbar.classList.add('navbar-hidden'); document.getElementById('mobile-menu').classList.add('hidden'); } 
             else { navbar.classList.remove('navbar-hidden'); }
             lastScrollTop = st <= 0 ? 0 : st;
         }, { passive: true });
 
-        // 2. Hero Slider (2 Slides)
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.dot');
-        let currSlide = 0;
-        
-        function showSlide(idx) {
-            slides.forEach(s => s.classList.remove('active'));
-            dots.forEach(d => { d.classList.remove('bg-brand-emerald', 'active'); d.classList.add('bg-gray-300'); });
-            slides[idx].classList.add('active');
-            dots[idx].classList.remove('bg-gray-300');
-            dots[idx].classList.add('bg-brand-emerald', 'active');
-            currSlide = idx;
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+        document.querySelectorAll('#mobile-menu a:not(.group > a)').forEach(l => l.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+
+        // Hero Slider & Dots
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroDots = document.querySelectorAll('.dot-indicator');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            heroSlides.forEach(slide => slide.style.opacity = 0);
+            heroDots.forEach(dot => {
+                dot.classList.remove('bg-brand-emerald', 'w-6');
+                dot.classList.add('bg-white/50', 'w-2');
+            });
+            
+            heroSlides[index].style.opacity = 0.6;
+            heroDots[index].classList.remove('bg-white/50', 'w-2');
+            heroDots[index].classList.add('bg-brand-emerald', 'w-6');
         }
-        setInterval(() => showSlide((currSlide + 1) % 2), 5000);
-        dots.forEach((d, i) => d.addEventListener('click', () => showSlide(i)));
 
-        // 3. Stacked Cards Slider (Fitur)
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % heroSlides.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        heroDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Feature Stacked Cards dgn Internal Link sesuai folder struktur
         const featureData = [
-            { title: "Generator Soal AI", desc: "Upload file rangkuman materi Anda menjadi latihan soal. Pilih opsi kustom (10-30 soal) atau 'Sesuai Ketentuan Negara (110 Soal)' untuk fleksibilitas belajar." },
-            { title: "Simulasi CAT SKD", desc: "UI Ujian 100% mirip BKN asli. Label ragu-ragu, warna indikator, dan hitung mundur akurat melatih kesiapan mental Anda sebelum hari H." },
-            { title: "Chat AI Interaktif", desc: "Review hasil salah? Klik tombol khusus di tiap soal dan chat sepuasnya dengan AI untuk menanyakan rumus, nalar, dan alasan logis." },
-            { title: "Remedial Otomatis", desc: "Sistem membaca Passing Grade otomatis. Jika gagal, sistem menyiapkan 5-20 soal remedial berfokus khusus pada kelemahan Anda." },
-            { title: "Tryout Arena", desc: "Bergabung dalam room tryout mingguan berkapasitas 50 orang. Sistem leaderboard realtime, raih peringkat 1-3 untuk hadiah eksklusif!" }
+            { 
+                title: "Generator Soal AI", 
+                desc: "Upload file rangkuman materi Anda menjadi latihan soal. Pilih opsi kustom (10-30) atau Sesuai Ketentuan.",
+                url: "../fitur/generator/generator.html"
+            },
+            { 
+                title: "Simulasi CAT SKD", 
+                desc: "UI Ujian 100% mirip BKN asli. Melatih kesiapan mental dan muscle memory saat hari H.",
+                url: "../tryout/cat/tryout.html"
+            },
+            { 
+                title: "Chat AI Interaktif", 
+                desc: "Review hasil salah? Klik tombol khusus dan chat AI sepuasnya menanyakan rumus/logika.",
+                url: "../fitur/review/review.html"
+            },
+            { 
+                title: "Remedial Otomatis", 
+                desc: "Sistem membaca Passing Grade otomatis. Jika gagal, siapkan soal remedial berfokus khusus.",
+                url: "../fitur/remedial/remedial.html"
+            },
+            { 
+                title: "Tryout Arena", 
+                desc: "Tryout mingguan slot 50 orang. Juara 1-3 berhadiah eksklusif (merch, dll).",
+                url: "../tryout/arena/arena.html"
+            }
         ];
-
         let stackOrder = [0, 1, 2, 3, 4];
         const cards = document.querySelectorAll('.stacked-card');
         const titleEl = document.getElementById('fitur-title');
         const descEl = document.getElementById('fitur-desc');
+        const linkEl = document.getElementById('fitur-link');
 
         function updateStackUI() {
-            titleEl.style.opacity = 0;
-            descEl.style.opacity = 0;
-            
+            titleEl.style.opacity = 0; descEl.style.opacity = 0; linkEl.style.opacity = 0;
             setTimeout(() => {
                 const activeIndex = cards[stackOrder[0]].getAttribute('data-index');
                 titleEl.innerText = featureData[activeIndex].title;
                 descEl.innerText = featureData[activeIndex].desc;
-                titleEl.style.opacity = 1;
-                descEl.style.opacity = 1;
+                linkEl.href = featureData[activeIndex].url;
+                titleEl.style.opacity = 1; descEl.style.opacity = 1; linkEl.style.opacity = 1;
             }, 250);
-
             stackOrder.forEach((cardIndex, visualPosition) => {
                 let cardEl = cards[cardIndex];
                 for(let i=1; i<=5; i++) cardEl.classList.remove('stack-'+i);
                 cardEl.classList.add('stack-' + (visualPosition + 1));
             });
         }
+        document.getElementById('btn-next-stack').addEventListener('click', () => { stackOrder.push(stackOrder.shift()); updateStackUI(); });
+        document.getElementById('btn-prev-stack').addEventListener('click', () => { stackOrder.unshift(stackOrder.pop()); updateStackUI(); });
 
-        document.getElementById('btn-next-stack').addEventListener('click', () => {
-            stackOrder.push(stackOrder.shift());
-            updateStackUI();
-        });
-
-        document.getElementById('btn-prev-stack').addEventListener('click', () => {
-            stackOrder.unshift(stackOrder.pop());
-            updateStackUI();
-        });
-
-        // 5. Tryout Modal Popup (CMS Ready)
+        // Tryout Modal
         const tryoutModal = document.getElementById('tryout-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const modalCategory = document.getElementById('modal-category');
-        const modalSoal = document.getElementById('modal-soal');
-        const modalWaktu = document.getElementById('modal-waktu');
-        const modalPg = document.getElementById('modal-pg');
-        const modalDesc = document.getElementById('modal-desc');
-
         function openTryoutModal(title, category, soal, waktu, pg, desc) {
-            // Memasukkan data dari card ke dalam field CMS di modal
-            modalTitle.innerText = title;
-            modalCategory.innerText = category;
-            modalSoal.innerText = soal;
-            modalWaktu.innerText = waktu;
-            modalPg.innerText = pg;
-            modalDesc.innerText = desc; // Jika CMS pakai HTML, bisa ganti jadi innerHTML nanti
-            
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-category').innerText = category;
+            document.getElementById('modal-soal').innerText = soal;
+            document.getElementById('modal-waktu').innerText = waktu;
+            document.getElementById('modal-pg').innerText = pg;
+            document.getElementById('modal-desc').innerText = desc;
             tryoutModal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Stop scrolling
+            document.body.style.overflow = 'hidden';
+        }
+        function closeTryoutModal() { tryoutModal.classList.remove('active'); document.body.style.overflow = ''; }
+
+        // AI Chat Modal Tengah (Responsive Setup)
+        const aiBtn = document.getElementById('ai-floating-btn');
+        const aiOverlay = document.getElementById('ai-chat-overlay');
+        const aiWindow = document.getElementById('ai-chat-window');
+        const aiClose = document.getElementById('ai-close-btn');
+        const aiInput = document.getElementById('ai-chat-input');
+        const aiSend = document.getElementById('ai-send-btn');
+        const aiBody = document.getElementById('ai-chat-body');
+
+        function openAIChat() {
+            aiOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => { 
+                aiOverlay.classList.remove('opacity-0'); 
+                aiWindow.classList.remove('scale-95'); 
+                aiWindow.classList.add('scale-100'); 
+            }, 10);
         }
 
-        function closeTryoutModal() {
-            tryoutModal.classList.remove('active');
-            document.body.style.overflow = ''; // Restore scrolling
+        function closeAIChat() {
+            aiOverlay.classList.add('opacity-0'); 
+            aiWindow.classList.remove('scale-100'); 
+            aiWindow.classList.add('scale-95');
+            setTimeout(() => { 
+                aiOverlay.classList.add('hidden'); 
+                document.body.style.overflow = ''; 
+            }, 300);
         }
 
-        // Close Modal if user clicks outside the modal content box
-        tryoutModal.addEventListener('click', (e) => {
-            if (e.target === tryoutModal) {
-                closeTryoutModal();
-            }
+        aiBtn.addEventListener('click', openAIChat);
+        aiClose.addEventListener('click', closeAIChat);
+        
+        aiOverlay.addEventListener('click', (e) => {
+            if(e.target === aiOverlay) closeAIChat();
+        });
+
+        // AI Chat Typewriter Engine
+        function appendMessage(text, isUser) {
+            const div = document.createElement('div');
+            div.className = `p-3.5 rounded-2xl shadow-sm max-w-[85%] leading-relaxed ${isUser ? 'bg-brand-emerald text-white rounded-tr-none self-end' : 'bg-white border border-gray-100 text-gray-700 rounded-tl-none self-start'}`;
+            div.innerText = text;
+            aiBody.appendChild(div);
+            aiBody.scrollTop = aiBody.scrollHeight;
+        }
+        
+        function appendTyping() {
+            const div = document.createElement('div');
+            div.id = 'ai-typing';
+            div.className = 'bg-white border border-gray-100 p-3.5 rounded-2xl rounded-tl-none shadow-sm self-start flex items-center typing-indicator';
+            div.innerHTML = '<span></span><span></span><span></span>';
+            aiBody.appendChild(div);
+            aiBody.scrollTop = aiBody.scrollHeight;
+        }
+
+        function typeWriterEffect(text) {
+            const div = document.createElement('div');
+            div.className = 'p-3.5 rounded-2xl shadow-sm max-w-[85%] leading-relaxed bg-white border border-gray-100 text-gray-700 rounded-tl-none self-start';
+            aiBody.appendChild(div);
+            
+            let i = 0;
+            const speed = 25;
+            
+            const typingInterval = setInterval(() => {
+                if (i < text.length) {
+                    div.innerHTML += text.charAt(i);
+                    i++;
+                    aiBody.scrollTop = aiBody.scrollHeight; 
+                } else {
+                    clearInterval(typingInterval);
+                }
+            }, speed);
+        }
+        
+        function processChat() {
+            const text = aiInput.value.trim();
+            if(!text) return;
+            
+            appendMessage(text, true); 
+            aiInput.value = '';
+            appendTyping(); 
+            
+            setTimeout(() => {
+                const typingEl = document.getElementById('ai-typing');
+                if(typingEl) typingEl.remove();
+                const aiResponseText = "Ini adalah versi preview interaktif Cerdasify. Sistem akan menganalisis soal Anda secara spesifik dengan pembahasan mendalam dan cepat! Mari siapkan materi belajar Anda berikutnya.";
+                typeWriterEffect(aiResponseText);
+            }, 800);
+        }
+        
+        aiSend.addEventListener('click', processChat);
+        aiInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') processChat(); });
+
+        // Scroll Animation Observer (Visi Misi)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.mission-item').forEach((el, index) => {
+            el.style.transitionDelay = `${index * 150}ms`;
+            observer.observe(el);
         });
     </script>
 </body>
