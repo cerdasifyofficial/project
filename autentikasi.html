@@ -5,21 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cerdasify - Portal Akses</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
                     colors: {
-                        cerdasify: {
-                            DEFAULT: '#0F3D2E',
-                            light: '#1a5c47',
-                            dark: '#08241b'
+                        brand: {
+                            emerald: '#145A3D', burgundy: '#5D1E21', charcoal: '#101111',
+                            gold: '#A6824A', cream: '#E6E2DA', light: '#F0F7F4', dark: '#0A3322',
                         }
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        open: ['Open Sans', 'sans-serif'],
                     }
                 }
             }
@@ -27,12 +28,17 @@
     </script>
     
     <style>
+        /* Typography Override matching Home */
+        h1, h2 { font-family: 'Inter', sans-serif; font-weight: 800; }
+        h3, h4, h5, h6 { font-family: 'Inter', sans-serif; font-weight: 700; }
+        body, p, li, span, a, input, button, select { font-family: 'Open Sans', sans-serif; }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f3d2e;
+            background-color: #145A3D;
             margin: 0;
             overflow-x: hidden;
             position: relative;
+            color: #1F2937;
         }
 
         /* Animated Background Particles (Moving Randomly) */
@@ -142,12 +148,10 @@
             transition: opacity 0.35s ease-out, transform 0.35s ease-out;
         }
         
-        /* Tahap 1: Tampilkan secara struktural (display: block) tapi masih transparan */
         .view-container.show {
             display: block;
         }
         
-        /* Tahap 2: Animasi memunculkan (opacity 1) */
         .view-container.active {
             opacity: 1;
             transform: translateY(0);
@@ -158,48 +162,49 @@
 
     <div class="particles">
         <!-- 15 Particles -->
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
-        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F3D2E/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
+        <div class="particle"><img src="Logo_Cerdasify_NoBG.png" alt="bg-logo" onerror="this.onerror=null; this.src='https://placehold.co/100x100/145A3D/FFFFFF?text=Logo';"></div>
     </div>
 
     <div class="text-center mb-8 fade-in-up" style="animation-delay: 0.1s;">
         <a href="#" onclick="navigateTo('login'); return false;" class="inline-block transition-transform hover:scale-105 duration-300">
-            <img src="Logo_Cerdasify_NoBG.png" alt="Cerdasify Logo" class="h-28 sm:h-36 w-auto mx-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/300x120/0F3D2E/FFFFFF?text=Cerdasify';">
+            <img src="Logo_Cerdasify_NoBG.png" alt="Cerdasify Logo" class="h-28 sm:h-36 w-auto mx-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/300x120/145A3D/FFFFFF?text=Cerdasify';">
         </a>
     </div>
 
     <!-- ========================================== -->
+    <!-- LOGIN VIEW -->
     <!-- ========================================== -->
     <div id="login-view" class="view-container show active w-full max-w-md bg-white rounded-[2rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] p-8 sm:p-10 relative overflow-hidden">
         <div class="text-center mb-6">
-            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-1.5">Selamat Datang Kembali!</h1>
+            <h1 class="text-2xl sm:text-3xl text-gray-900 mb-1.5">Selamat Datang Kembali!</h1>
             <p class="text-gray-500 text-sm sm:text-base">Yuk, login untuk melanjutkan!</p>
         </div>
 
         <div class="flex p-1.5 mb-8 bg-gray-50 border border-gray-100 rounded-2xl relative">
-            <button type="button" id="login-tabEmail" onclick="switchLoginType('email')" class="w-1/2 py-3 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-cerdasify transition-all z-10">Email</button>
+            <button type="button" id="login-tabEmail" onclick="switchLoginType('email')" class="w-1/2 py-3 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-brand-emerald transition-all z-10">Email</button>
             <button type="button" id="login-tabPhone" onclick="switchLoginType('phone')" class="w-1/2 py-3 text-sm font-medium rounded-xl text-gray-500 hover:text-gray-800 transition-all z-10">No. HP</button>
         </div>
 
         <form id="loginForm" class="space-y-5">
             <div id="login-emailField">
                 <label for="login-email" class="block text-sm font-bold text-gray-700 mb-2 pl-1">Email</label>
-                <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                             <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                         </svg>
@@ -210,9 +215,9 @@
 
             <div id="login-phoneField" class="hidden">
                 <label for="login-phone" class="block text-sm font-bold text-gray-700 mb-2 pl-1">Nomor Handphone</label>
-                <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                         </svg>
                     </div>
@@ -222,14 +227,14 @@
 
             <div>
                 <label for="login-password" class="block text-sm font-bold text-gray-700 mb-2 pl-1">Kata Sandi</label>
-                <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
                         </svg>
                     </div>
                     <input type="password" name="password" id="login-password" class="block w-full pl-12 pr-12 py-3.5 sm:text-sm bg-transparent border-none outline-none text-gray-800" placeholder="Masukkan Password" required>
-                    <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-cerdasify transition-colors" onclick="togglePassword('login-password', 'login-eye-icon')">
+                    <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-brand-emerald transition-colors" onclick="togglePassword('login-password', 'login-eye-icon')">
                         <svg id="login-eye-icon" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -237,21 +242,21 @@
                     </button>
                 </div>
                 <div class="flex justify-end mt-2 pr-1">
-                    <a href="#" onclick="navigateTo('forgot'); return false;" class="text-xs sm:text-sm font-bold text-cerdasify hover:text-cerdasify-light hover:underline transition-colors">
+                    <a href="#" onclick="navigateTo('forgot'); return false;" class="text-xs sm:text-sm font-bold text-brand-emerald hover:text-brand-dark hover:underline transition-colors">
                         Lupa Password?
                     </a>
                 </div>
             </div>
 
             <div class="flex items-center pl-1 pt-1">
-                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-cerdasify focus:ring-cerdasify border-gray-300 rounded cursor-pointer transition-all">
+                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-brand-emerald focus:ring-brand-emerald border-gray-300 rounded cursor-pointer transition-all">
                 <label for="remember-me" class="ml-2 block text-sm font-medium text-gray-600 cursor-pointer select-none">
                     Ingat saya
                 </label>
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="w-full flex justify-center items-center py-3.5 px-4 rounded-2xl shadow-[0_8px_20px_-6px_rgba(15,61,46,0.5)] text-sm font-bold text-white bg-cerdasify hover:bg-[#0b2e22] focus:outline-none focus:ring-4 focus:ring-cerdasify/30 transition-all transform hover:-translate-y-0.5">
+                <button type="submit" class="w-full flex justify-center items-center py-3.5 px-4 rounded-2xl shadow-[0_8px_20px_-6px_rgba(20,90,61,0.5)] text-sm font-bold text-white bg-brand-emerald hover:bg-brand-dark focus:outline-none focus:ring-4 focus:ring-brand-emerald/30 transition-all transform hover:-translate-y-0.5">
                     Masuk
                     <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
@@ -278,36 +283,37 @@
 
         <p class="mt-8 text-center text-sm text-gray-600">
             Belum punya akun? 
-            <a href="#" onclick="navigateTo('register'); return false;" class="font-bold text-cerdasify hover:text-cerdasify-light hover:underline transition-colors">
+            <a href="#" onclick="navigateTo('register'); return false;" class="font-bold text-brand-emerald hover:text-brand-dark hover:underline transition-colors">
                 Daftar Sekarang
             </a>
         </p>
     </div>
 
     <!-- ========================================== -->
+    <!-- FORGOT PASSWORD VIEW -->
     <!-- ========================================== -->
     <div id="forgot-view" class="view-container w-full max-w-md bg-white rounded-[2rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] p-8 sm:p-10 relative overflow-hidden">
         <div class="text-center mb-6">
-            <div class="mx-auto w-16 h-16 bg-cerdasify/10 rounded-2xl flex items-center justify-center mb-4 text-cerdasify">
+            <div class="mx-auto w-16 h-16 bg-brand-emerald/10 rounded-2xl flex items-center justify-center mb-4 text-brand-emerald">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
                 </svg>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Lupa Kata Sandi?</h1>
+            <h1 class="text-2xl sm:text-3xl text-gray-900 mb-2">Lupa Kata Sandi?</h1>
             <p class="text-gray-500 text-sm leading-relaxed">Masukkan email atau nomor HP yang terdaftar untuk menerima petunjuk pemulihan kata sandi.</p>
         </div>
 
         <div class="flex p-1.5 mb-6 bg-gray-50 border border-gray-100 rounded-2xl relative">
-            <button type="button" id="forgot-tabEmail" onclick="switchForgotType('email')" class="w-1/2 py-2.5 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-cerdasify transition-all z-10">Email</button>
+            <button type="button" id="forgot-tabEmail" onclick="switchForgotType('email')" class="w-1/2 py-2.5 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-brand-emerald transition-all z-10">Email</button>
             <button type="button" id="forgot-tabPhone" onclick="switchForgotType('phone')" class="w-1/2 py-2.5 text-sm font-medium rounded-xl text-gray-500 hover:text-gray-800 transition-all z-10">No. HP</button>
         </div>
 
         <form id="forgotForm" class="space-y-5">
             <div id="forgot-emailField">
                 <label for="forgot-email" class="block text-sm font-bold text-gray-700 mb-2 pl-1">Email Terdaftar</label>
-                <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                             <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                         </svg>
@@ -318,9 +324,9 @@
 
             <div id="forgot-phoneField" class="hidden">
                 <label for="forgot-phone" class="block text-sm font-bold text-gray-700 mb-2 pl-1">Nomor Handphone Terdaftar</label>
-                <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                         </svg>
                     </div>
@@ -329,7 +335,7 @@
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="w-full flex justify-center items-center py-3.5 px-4 rounded-2xl shadow-[0_8px_20px_-6px_rgba(15,61,46,0.5)] text-sm font-bold text-white bg-cerdasify hover:bg-[#0b2e22] focus:outline-none focus:ring-4 focus:ring-cerdasify/30 transition-all transform hover:-translate-y-0.5">
+                <button type="submit" class="w-full flex justify-center items-center py-3.5 px-4 rounded-2xl shadow-[0_8px_20px_-6px_rgba(20,90,61,0.5)] text-sm font-bold text-white bg-brand-emerald hover:bg-brand-dark focus:outline-none focus:ring-4 focus:ring-brand-emerald/30 transition-all transform hover:-translate-y-0.5">
                     Kirim Instruksi Pemulihan
                     <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
@@ -337,7 +343,7 @@
         </form>
 
         <div class="mt-8 pt-6 border-t border-gray-100 text-center">
-            <a href="#" onclick="navigateTo('login'); return false;" class="inline-flex items-center text-sm font-bold text-cerdasify hover:text-cerdasify-light transition-colors group">
+            <a href="#" onclick="navigateTo('login'); return false;" class="inline-flex items-center text-sm font-bold text-brand-emerald hover:text-brand-dark transition-colors group">
                 <svg class="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
@@ -347,12 +353,12 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- BLOK HALAMAN PENDAFTARAN -->
+    <!-- REGISTER VIEW -->
     <!-- ========================================== -->
     <div id="register-view" class="view-container w-full max-w-xl bg-white rounded-[2rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] p-6 sm:p-10 relative overflow-hidden mb-8">
         
         <div class="text-center mb-6">
-            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-1.5">Buat Akun Baru</h1>
+            <h1 class="text-2xl sm:text-3xl text-gray-900 mb-1.5">Buat Akun Baru</h1>
             <p class="text-gray-500 text-sm sm:text-base">Mulai perjalanan belajarmu bersama Cerdasify</p>
         </div>
 
@@ -360,9 +366,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="reg-firstName" class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Nama Depan <span class="text-red-500">*</span></label>
-                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
                             </svg>
                         </div>
@@ -372,9 +378,9 @@
 
                 <div>
                     <label for="reg-lastName" class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Nama Belakang</label>
-                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
                             </svg>
                         </div>
@@ -385,9 +391,9 @@
 
             <div>
                 <label for="reg-email" class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Email <span class="text-red-500">*</span></label>
-                <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                             <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                         </svg>
@@ -398,9 +404,9 @@
 
             <div>
                 <label for="reg-phone" class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Nomor Handphone (WhatsApp) <span class="text-red-500">*</span></label>
-                <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                         </svg>
                     </div>
@@ -412,12 +418,12 @@
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Jenis Kelamin <span class="text-red-500">*</span></label>
                     <div class="grid grid-cols-2 gap-2">
-                        <label class="flex items-center justify-center p-2.5 rounded-xl border border-gray-200 cursor-pointer transition-all hover:bg-gray-50 has-[:checked]:border-cerdasify has-[:checked]:bg-cerdasify/5 has-[:checked]:text-cerdasify text-gray-600 text-sm font-medium">
-                            <input type="radio" name="gender" value="Laki-laki" class="accent-[#0F3D2E] mr-2" required>
+                        <label class="flex items-center justify-center p-2.5 rounded-xl border border-gray-200 cursor-pointer transition-all hover:bg-gray-50 has-[:checked]:border-brand-emerald has-[:checked]:bg-brand-emerald/5 has-[:checked]:text-brand-emerald text-gray-600 text-sm font-medium">
+                            <input type="radio" name="gender" value="Laki-laki" class="accent-[#145A3D] mr-2" required>
                             Laki-laki
                         </label>
-                        <label class="flex items-center justify-center p-2.5 rounded-xl border border-gray-200 cursor-pointer transition-all hover:bg-gray-50 has-[:checked]:border-cerdasify has-[:checked]:bg-cerdasify/5 has-[:checked]:text-cerdasify text-gray-600 text-sm font-medium">
-                            <input type="radio" name="gender" value="Perempuan" class="accent-[#0F3D2E] mr-2" required>
+                        <label class="flex items-center justify-center p-2.5 rounded-xl border border-gray-200 cursor-pointer transition-all hover:bg-gray-50 has-[:checked]:border-brand-emerald has-[:checked]:bg-brand-emerald/5 has-[:checked]:text-brand-emerald text-gray-600 text-sm font-medium">
+                            <input type="radio" name="gender" value="Perempuan" class="accent-[#145A3D] mr-2" required>
                             Perempuan
                         </label>
                     </div>
@@ -425,9 +431,9 @@
 
                 <div>
                     <label for="reg-level" class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Jenjang <span class="text-red-500">*</span></label>
-                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                 <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356.257l4 4.5a1 1 0 001.444 0l4-4.5a1 1 0 01.356-.257l2.856-1.131a1 1 0 000-1.84l-7-3z" />
                                 <path d="M4.5 10.438l4.783 2.125a1.5 1.5 0 001.434 0l4.783-2.125a.5.5 0 00.285-.458V8.625a.5.5 0 00-.715-.458L10 10.417 4.933 8.167a.5.5 0 00-.715.458v1.355c0 .193.111.368.282.458z" />
                             </svg>
@@ -451,14 +457,14 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="reg-password" class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Kata Sandi <span class="text-red-500">*</span></label>
-                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
                             </svg>
                         </div>
                         <input type="password" name="password" id="reg-password" class="block w-full pl-11 pr-10 py-3 text-sm bg-transparent border-none outline-none text-gray-800" placeholder="Masukkan Password" required>
-                        <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-cerdasify transition-colors" onclick="togglePassword('reg-password', 'reg-eye-icon-1')">
+                        <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-brand-emerald transition-colors" onclick="togglePassword('reg-password', 'reg-eye-icon-1')">
                             <svg id="reg-eye-icon-1" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -469,14 +475,14 @@
 
                 <div>
                     <label for="reg-confirmPassword" class="block text-sm font-bold text-gray-700 mb-1.5 pl-1">Konfirmasi Sandi <span class="text-red-500">*</span></label>
-                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-cerdasify focus-within:ring-4 focus-within:ring-cerdasify/10 transition-all bg-gray-50/50 focus-within:bg-white group">
+                    <div class="relative rounded-2xl border border-gray-200 focus-within:border-brand-emerald focus-within:ring-4 focus-within:ring-brand-emerald/10 transition-all bg-gray-50/50 focus-within:bg-white group">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-cerdasify transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-brand-emerald transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
                             </svg>
                         </div>
                         <input type="password" name="confirmPassword" id="reg-confirmPassword" class="block w-full pl-11 pr-10 py-3 text-sm bg-transparent border-none outline-none text-gray-800" placeholder="Ulangi Password" required>
-                        <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-cerdasify transition-colors" onclick="togglePassword('reg-confirmPassword', 'reg-eye-icon-2')">
+                        <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-brand-emerald transition-colors" onclick="togglePassword('reg-confirmPassword', 'reg-eye-icon-2')">
                             <svg id="reg-eye-icon-2" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -487,14 +493,14 @@
             </div>
 
             <div class="flex items-start pl-1 pt-1">
-                <input id="terms" name="terms" type="checkbox" class="h-4 w-4 mt-0.5 text-cerdasify focus:ring-cerdasify border-gray-300 rounded cursor-pointer transition-all" required>
+                <input id="terms" name="terms" type="checkbox" class="h-4 w-4 mt-0.5 text-brand-emerald focus:ring-brand-emerald border-gray-300 rounded cursor-pointer transition-all" required>
                 <label for="terms" class="ml-2 block text-xs sm:text-sm text-gray-600 cursor-pointer select-none">
-                    Saya menyetujui <a href="#" onclick="showCustomAlert('Syarat & Ketentuan Layanan Cerdasify.'); return false;" class="font-bold text-cerdasify hover:underline">Syarat & Ketentuan</a> serta <a href="#" onclick="showCustomAlert('Kebijakan Privasi Cerdasify.'); return false;" class="font-bold text-cerdasify hover:underline">Kebijakan Privasi</a>.
+                    Saya menyetujui <a href="#" onclick="showCustomAlert('Syarat & Ketentuan Layanan Cerdasify.'); return false;" class="font-bold text-brand-emerald hover:underline">Syarat & Ketentuan</a> serta <a href="#" onclick="showCustomAlert('Kebijakan Privasi Cerdasify.'); return false;" class="font-bold text-brand-emerald hover:underline">Kebijakan Privasi</a>.
                 </label>
             </div>
 
             <div class="pt-3">
-                <button type="submit" class="w-full flex justify-center items-center py-3.5 px-4 rounded-2xl shadow-[0_8px_20px_-6px_rgba(15,61,46,0.5)] text-sm font-bold text-white bg-cerdasify hover:bg-[#0b2e22] focus:outline-none focus:ring-4 focus:ring-cerdasify/30 transition-all transform hover:-translate-y-0.5">
+                <button type="submit" class="w-full flex justify-center items-center py-3.5 px-4 rounded-2xl shadow-[0_8px_20px_-6px_rgba(20,90,61,0.5)] text-sm font-bold text-white bg-brand-emerald hover:bg-brand-dark focus:outline-none focus:ring-4 focus:ring-brand-emerald/30 transition-all transform hover:-translate-y-0.5">
                     Daftar Akun Baru
                     <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
@@ -521,20 +527,18 @@
 
         <p class="mt-8 text-center text-sm text-gray-600">
             Sudah punya akun? 
-            <a href="#" onclick="navigateTo('login'); return false;" class="font-bold text-cerdasify hover:text-cerdasify-light hover:underline transition-colors">
+            <a href="#" onclick="navigateTo('login'); return false;" class="font-bold text-brand-emerald hover:text-brand-dark hover:underline transition-colors">
                 Masuk Sekarang
             </a>
         </p>
     </div>
-    <!-- ========================================== -->
-    <!-- AKHIR BLOK HALAMAN PENDAFTARAN -->
-    <!-- ========================================== -->
 
+    <!-- CUSTOM ALERT MODAL -->
     <div id="customAlert" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm transition-opacity">
         <div class="bg-white rounded-xl p-6 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-200 shadow-2xl" id="alertContent">
             <div class="flex items-center mb-4">
                 <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 sm:mx-0 sm:h-10 sm:w-10">
-                    <svg class="h-6 w-6 text-cerdasify" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="h-6 w-6 text-brand-emerald" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                 </div>
@@ -546,7 +550,7 @@
                 <p class="text-sm text-gray-600 whitespace-pre-line" id="alertMessage">Pesan di sini.</p>
             </div>
             <div class="mt-6">
-                <button type="button" onclick="closeCustomAlert()" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-cerdasify text-base font-medium text-white hover:bg-cerdasify-light focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cerdasify sm:text-sm transition-colors">
+                <button type="button" onclick="closeCustomAlert()" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-brand-emerald text-base font-medium text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-emerald sm:text-sm transition-colors">
                     Tutup
                 </button>
             </div>
@@ -554,11 +558,10 @@
     </div>
 
     <script>
-        let isAnimating = false; // Mencegah glitch jika tombol diklik berkali-kali dengan cepat
+        let isAnimating = false;
 
-        // SPA View Switcher dengan Efek Transisi Menghilang & Muncul
         function navigateTo(viewId) {
-            if (isAnimating) return; // Abaikan klik jika sedang dalam proses animasi
+            if (isAnimating) return;
             
             const currentActive = document.querySelector('.view-container.active');
             const nextActive = document.getElementById(viewId + '-view');
@@ -567,22 +570,13 @@
 
             isAnimating = true;
 
-            // Jika ada form yang sedang tampil, kita animasikan hilang dulu (Fade Out)
             if (currentActive) {
                 currentActive.classList.remove('active');
-                
-                // Tunggu 350ms (sesuai durasi transisi di CSS)
                 setTimeout(() => {
-                    currentActive.classList.remove('show'); // Sembunyikan elemen aslinya
-                    
-                    // Tampilkan struktur form yang baru
+                    currentActive.classList.remove('show');
                     nextActive.classList.add('show');
-                    
-                    // Jeda sebentar sebelum memulai animasi muncul (Fade In)
                     setTimeout(() => {
                         nextActive.classList.add('active');
-                        
-                        // Lepaskan kunci klik setelah animasi selesai
                         setTimeout(() => { isAnimating = false; }, 350); 
                     }, 30);
                 }, 350);
@@ -607,7 +601,7 @@
             const phoneInput = document.getElementById('login-phone');
 
             if (type === 'email') {
-                tabEmail.className = "w-1/2 py-3 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-cerdasify transition-all z-10";
+                tabEmail.className = "w-1/2 py-3 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-brand-emerald transition-all z-10";
                 tabPhone.className = "w-1/2 py-3 text-sm font-medium rounded-xl text-gray-500 hover:text-gray-800 transition-all z-10";
                 emailField.classList.remove('hidden');
                 phoneField.classList.add('hidden');
@@ -615,7 +609,7 @@
                 phoneInput.removeAttribute('required');
                 phoneInput.value = '';
             } else {
-                tabPhone.className = "w-1/2 py-3 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-cerdasify transition-all z-10";
+                tabPhone.className = "w-1/2 py-3 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-brand-emerald transition-all z-10";
                 tabEmail.className = "w-1/2 py-3 text-sm font-medium rounded-xl text-gray-500 hover:text-gray-800 transition-all z-10";
                 phoneField.classList.remove('hidden');
                 emailField.classList.add('hidden');
@@ -647,7 +641,7 @@
             const phoneInput = document.getElementById('forgot-phone');
 
             if (type === 'email') {
-                tabEmail.className = "w-1/2 py-2.5 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-cerdasify transition-all z-10";
+                tabEmail.className = "w-1/2 py-2.5 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-brand-emerald transition-all z-10";
                 tabPhone.className = "w-1/2 py-2.5 text-sm font-medium rounded-xl text-gray-500 hover:text-gray-800 transition-all z-10";
                 emailField.classList.remove('hidden');
                 phoneField.classList.add('hidden');
@@ -655,13 +649,13 @@
                 phoneInput.removeAttribute('required');
                 phoneInput.value = '';
             } else {
-                tabPhone.className = "w-1/2 py-2.5 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-cerdasify transition-all z-10";
+                tabPhone.className = "w-1/2 py-2.5 text-sm font-bold rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] text-brand-emerald transition-all z-10";
                 tabEmail.className = "w-1/2 py-2.5 text-sm font-medium rounded-xl text-gray-500 hover:text-gray-800 transition-all z-10";
                 phoneField.classList.remove('hidden');
                 emailField.classList.add('hidden');
                 phoneInput.setAttribute('required', 'true');
                 emailInput.removeAttribute('required');
-                emailInput.value = '';
+                phoneInput.value = '';
             }
         }
 
@@ -692,14 +686,9 @@
 
             const fullName = (firstName + ' ' + lastName).trim();
             showCustomAlert('Selamat ' + fullName + '!\nPendaftaran Berhasil.\n\nJenjang: ' + level + '\nEmail: ' + email + '\nNo. HP: ' + phone + '\nJenis Kelamin: ' + gender + '\n\nSilakan masuk dengan akun baru Anda.', 'Registrasi Sukses');
-            
-            // Optional: redirect ke halaman login setelah daftar
-            // setTimeout(() => navigateTo('login'), 3000); 
         });
 
         // --- Utility Functions ---
-        
-        // Toggle Password Visibility (Shared)
         function togglePassword(inputId, iconId) {
             const passwordInput = document.getElementById(inputId);
             const eyeIcon = document.getElementById(iconId);
@@ -713,7 +702,6 @@
             }
         }
 
-        // Custom Alert (Shared)
         function showCustomAlert(message, title = 'Informasi') {
             document.getElementById('alertTitle').innerText = title;
             document.getElementById('alertMessage').innerText = message;
